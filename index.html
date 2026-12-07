@@ -41,6 +41,7 @@ body[data-theme="match"] { --bg: #16110d; --fg: #f4ece3; --ac: #e0916f; }
 body[data-theme="cz"]    { --bg: #f7f0e3; --fg: #1c4436; --ac: #c4606b; }
 body[data-theme="geo"]   { --bg: #0c1411; --fg: #ece5d6; --ac: #e6bd8d; }
 body[data-theme="atl"]   { --bg: #06121d; --fg: #e6f0f5; --ac: #7cc7dc; }
+body[data-theme="ache"]  { --bg: #e8e2d5; --fg: #1b1f3b; --ac: #2a3f9e; }
 body[data-theme="paper"] { --bg: #dfe0dc; --fg: #101213; --ac: #e2401c; }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -162,6 +163,7 @@ ul, ol { list-style: none; }
 .slot { position: relative; width: 86%; height: 62%; display: grid; place-items: center; }
 .slot img { max-height: 100%; width: auto; max-width: 100%; border-radius: 10px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); }
 html.gl .slot img { visibility: hidden; }
+html.gl .slot.plain img { visibility: visible; }
 .chapter-text { padding: 22vh var(--gr) 26vh clamp(18px, 4vw, 70px); display: grid; gap: clamp(64px, 14vh, 150px); align-content: start; min-width: 0; }
 .chapter.flip .chapter-text { padding: 22vh clamp(18px, 4vw, 70px) 26vh var(--gl); }
 .c-head { display: grid; gap: 18px; }
@@ -392,16 +394,16 @@ html.gl .slot img { visibility: hidden; }
       <p class="big" id="manifesto-text">Eu desenho e construo produtos digitais que <em>explicam o que fazem</em>. Começo ouvindo gente de verdade, passo pelo código e pela IA, e só paro no último pixel.</p>
       <ul class="facts">
         <li><b data-count="2023">2023</b><span>ano em que escrevi minha primeira linha de código</span></li>
-        <li><b data-count="4">4</b><span>projetos grandes levados do zero até a apresentação</span></li>
+        <li><b data-count="5">5</b><span>projetos grandes levados do zero até a apresentação</span></li>
         <li><b data-count="5">5</b><span>fases de uma vida inteira no meu jogo, o ChosenZen</span></li>
-        <li><b data-count="24">24</b><span>repositórios públicos no GitHub</span></li>
+        <li><b data-count="26">26</b><span>repositórios públicos no GitHub</span></li>
       </ul>
     </div>
   </section>
 
   <div class="work-head" id="projetos" data-theme="night">
     <div class="wrap row">
-      <div class="sec-head"><span class="label" style="color:var(--ac)">Projetos em destaque</span><h2 class="display" data-split>Quatro mundos</h2></div>
+      <div class="sec-head"><span class="label" style="color:var(--ac)">Projetos em destaque</span><h2 class="display" data-split>Cinco mundos</h2></div>
       <p>Cada projeto tem a cor da própria marca. Role devagar: os objetos reagem ao scroll.</p>
     </div>
   </div>
@@ -555,11 +557,42 @@ html.gl .slot img { visibility: hidden; }
     </div>
   </section>
 
+  <!-- 05 acheBook -->
+  <section class="chapter" id="achebook" data-theme="ache">
+    <div class="chapter-stage">
+      <div class="chapter-word" aria-hidden="true">livros</div>
+      <div class="slot plain" id="slot-ache"><img src="img/ache-estante.webp" alt="A estante do acheBook: lombadas em arco e O Peregrino de capa no meio" width="1440" height="900" loading="lazy"></div>
+    </div>
+    <div class="chapter-text">
+      <div class="c-head">
+        <span class="label n">05 · Para o meu avô · 2026</span>
+        <h3 class="display" data-split>ache<span class="serif">Book</span></h3>
+        <p class="lead">Uma estante só para os livros de papel e os digitais do meu avô Jessé, que é apaixonado por livros.</p>
+      </div>
+      <div class="c-block">
+        <p>Ele digita o título e a resposta vem em uma frase: “Sim, você tem O Peregrino.” Os livros de papel vêm da planilha dele e os digitais, de uma pasta. O que mudar lá aparece na estante sozinho.</p>
+        <div class="btns">
+          <a class="btn fill" href="https://github.com/natanaelmgs04/acheBook" target="_blank" rel="noopener">GitHub ↗</a>
+        </div>
+      </div>
+      <div class="c-block">
+        <h4 class="label">O que tem dentro</h4>
+        <ul class="c-list">
+          <li><b>Busca que responde</b><span>Título e ISBN dizem se ele tem o livro. Autor, assunto e editora mostram todos os livros dele.</span></li>
+          <li><b>Descrever com IA</b><span>Quando ele não lembra o nome: “aquele livro antigo de um monge sobre seguir Jesus”.</span></li>
+          <li><b>Estante em arco</b><span>Lombadas em perspectiva, o livro do meio de capa e a ficha que cresce a partir dela.</span></li>
+          <li><b>Planilha e pasta vivas</b><span>Adicionar um livro grava a linha na planilha ou copia o arquivo para a pasta.</span></li>
+          <li><b>Feito para instalar em casa</b><span>Um zip, dois cliques, e roda no computador dele sem internet.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <!-- GALERIA -->
   <section class="hgal" id="telas" data-theme="night">
     <div class="wrap hgal-head">
       <h2 class="display" data-split>Mais telas</h2>
-      <p>Pitch decks, páginas internas e bastidores dos quatro projetos.</p>
+      <p>Pitch decks, páginas internas e bastidores dos cinco projetos.</p>
     </div>
     <div class="hgal-scroller">
       <div class="hgal-track" id="hgal-track">
@@ -575,6 +608,9 @@ html.gl .slot img { visibility: hidden; }
         <figure><img src="img/atl-tempestade.webp" alt="Cena de chuva no site da AtlanticoSeg: Lá fora, tempestade" loading="lazy"><figcaption><b>AtlanticoSeg</b><span>O filme · tempestade</span></figcaption></figure>
         <figure><img src="img/atl-guincho.webp" alt="Carro visto de cima no site da AtlanticoSeg" loading="lazy"><figcaption><b>AtlanticoSeg</b><span>Carro reserva e guincho</span></figcaption></figure>
         <figure><img src="img/atl-ramos.webp" alt="Ramos de seguro no site da AtlanticoSeg" loading="lazy"><figcaption><b>AtlanticoSeg</b><span>Todos os ramos</span></figcaption></figure>
+        <figure><img src="img/ache-autor.webp" alt="Busca por autor no acheBook: Você tem 4 livros de C. S. Lewis" loading="lazy"><figcaption><b>acheBook</b><span>Busca por autor</span></figcaption></figure>
+        <figure><img src="img/ache-ficha.webp" alt="Ficha de um livro no acheBook" loading="lazy"><figcaption><b>acheBook</b><span>Ficha do livro</span></figcaption></figure>
+        <figure><img src="img/ache-fontes.webp" alt="Tela Planilha e pasta do acheBook" loading="lazy"><figcaption><b>acheBook</b><span>Planilha e pasta</span></figcaption></figure>
       </div>
     </div>
   </section>
