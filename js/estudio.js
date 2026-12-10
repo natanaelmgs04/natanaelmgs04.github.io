@@ -219,7 +219,7 @@
     if (sw > cw && cw > 0) tTitle.style.fontSize = (parseFloat(getComputedStyle(tTitle).fontSize) * cw / sw * .98) + 'px';
     tRows.innerHTML = c.rows.map(function (r) { return '<span>' + r + '</span>'; }).join('');
     dKey.textContent = c.key; dText.textContent = c.text;
-    dLinks.innerHTML = c.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('') +
+    dLinks.innerHTML = (c.kind !== 'lab' ? '<button type="button" class="more" data-panel="detalhes">ver detalhes</button>' : '') + c.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + '</a>'; }).join('') +
       (c.kind === 'video' ? '<button type="button" data-sound>ligar o som</button>' : '');
     dNum.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + CASES.length).slice(-2);
     prevB.classList.toggle('dim', i === 0);
@@ -376,11 +376,14 @@
   function openPanel(id) {
     var p = D.getElementById(id); if (!p) return;
     if (panelOpen) closePanel(true);
+    if (id === 'detalhes') renderDetails(cur);
+    if (id === 'sobre') countUp();
     panelOpen = p; p.classList.add('on'); p.setAttribute('aria-hidden', 'false'); veil.classList.add('on');
     p.scrollTop = 0; setTimeout(function () { $('.x', p).focus({ preventScroll: true }); }, 50);
   }
   function closePanel(silent) {
     if (!panelOpen) return;
+    if (panelOpen.id === 'detalhes') { stopDetails(); closeLb(); }
     panelOpen.classList.remove('on'); panelOpen.setAttribute('aria-hidden', 'true'); veil.classList.remove('on');
     panelOpen = null;
   }
@@ -488,6 +491,158 @@
       { duration: 1400, easing: 'ease-out', composite: 'add' });
   });
 
+  /* ================= detalhes de cada projeto (o que a versão longa contava) ================= */
+  var DETAILS = [
+    { mark: 'match', eyebrow: '01 · TCC · FIAP School · 2026', name: ['match', '.IA'],
+      lede: 'A plataforma que encontra o arquiteto certo para cada cliente, e explica o porquê.',
+      body: 'O cliente descreve o projeto, os arquitetos mostram o que já construíram, e a IA calcula a compatibilidade entre os dois. Está no ar e vai para a banca do TCC.',
+      reel: { src: 'video/match-ia-reel.mp4', poster: 'img/poster-match.webp', cap: 'Reel de lançamento · 0:30' },
+      quote: { q: 'Seria perfeito ter uma IA que responda ao meu jeito de projetar.', by: 'Teresa, arquiteta entrevistada na pesquisa de campo. A frase virou o ponto de partida do produto.' },
+      featH: 'O que eu fiz',
+      feats: [['Match com categorias', 'O resultado separa arquitetos ocupados, de outra cidade ou fora do orçamento. O cliente nunca fica sem resposta.'],
+        ['Gemini integrado', 'Cada compatibilidade vem com uma explicação gerada por IA, e um assistente ajuda a montar o briefing.'],
+        ['Design system próprio', 'Modo escuro, contraste WCAG, navegação por teclado e conformidade com a LGPD.'],
+        ['Do produto à vitrine', 'Pitch deck de 19 pranchas, campanha “Deu match”, app em Ionic e vídeo em Remotion.']],
+      facts: [['Meu papel', 'Fundador · Produto & Tecnologia'], ['Equipe', '6 founders'], ['Front-end', 'HTML, CSS e JS puros'], ['Back-end', 'Node, Express, MongoDB']],
+      shots: [['img/match-home.webp', 'Início do site'], ['img/pitch-0.webp', 'Pitch deck — capa'], ['img/pitch-2.webp', 'Pitch deck — o problema'], ['img/match-planos.webp', 'Planos']] },
+    { mark: 'zen', eyebrow: '02 · Estúdio Vívido · Godot 4.7', name: ['Chosen', 'Zen'],
+      lede: 'Um simulador de uma vida inteira. Cada escolha volta lá na frente.',
+      body: 'Tudo começa com uma cola que não era sua embaixo da carteira. Essa acusação injusta atravessa a escola, o primeiro emprego, a vida adulta e a velhice.',
+      big: { n: '14 anos', k: 'Fase 1 · Família', t: 'Uma noite em casa. Contar ou esconder o que aconteceu na escola.' },
+      featH: 'O que tem dentro',
+      feats: [['Cinco fases, uma história', 'O Lucas te recebe no café conforme o que você fez na escola. Na vida adulta, seu filho passa pelo que você passou.'],
+        ['Finais de verdade', 'Uma escolha fatal na Juventude, morte por velhice com epitáfio, salvamento e capítulos no menu.'],
+        ['Mapas vivos', 'Portas que abrem, chuva nas janelas, vapor da panela, o gato Mingau, e a mesma casa 58 anos depois.'],
+        ['Cutscenes de cinema', 'Retratos com expressões, impact frame, câmera lenta e trilha por momento.']],
+      facts: [['Gênero', 'Life sim narrativo'], ['Plataformas', 'Navegador e Windows'], ['Modelo', 'R$ 19,90, compra única'], ['Arte e som', 'Pixel art e trilha geradas por código']],
+      shots: [['img/cz-f3.webp', 'Fase 1 · Família'], ['img/cz-menu.webp', 'Menu inicial — v0.4'], ['img/cz-linha.webp', 'Linha da vida'], ['img/cz-57anos.webp', 'A mesma casa, décadas depois']] },
+    { mark: 'livros', eyebrow: '03 · Para o meu avô · 2026', name: ['ache', 'Book'],
+      lede: 'Uma estante só para os livros de papel e os digitais do meu avô Jessé, que é apaixonado por livros.',
+      body: 'Os livros de papel vêm da planilha dele e os digitais, de uma pasta. O que mudar lá aparece na estante sozinho.',
+      quote: { q: 'Sim, você tem O Peregrino.', by: 'Ele digita o título e a resposta vem assim, em uma frase.' },
+      featH: 'O que tem dentro',
+      feats: [['Busca que responde', 'Título e ISBN dizem se ele tem o livro. Autor, assunto e editora mostram todos os livros dele.'],
+        ['Descrever com IA', 'Quando ele não lembra o nome: “aquele livro antigo de um monge sobre seguir Jesus”.'],
+        ['Estante em arco', 'Lombadas em perspectiva, o livro do meio de capa e a ficha que cresce a partir dela.'],
+        ['Planilha e pasta vivas', 'Adicionar um livro grava a linha na planilha ou copia o arquivo para a pasta.'],
+        ['Feito para instalar em casa', 'Um zip, dois cliques, e roda no computador dele sem internet.']],
+      facts: [],
+      shots: [['img/ache-estante.webp', 'A estante'], ['img/ache-autor.webp', 'Busca por autor'], ['img/ache-ficha.webp', 'Ficha do livro'], ['img/ache-fontes.webp', 'Planilha e pasta']] },
+    { mark: 'geo', eyebrow: '04 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
+      lede: 'Um guia de viagens com IA para descobrir o mundo com mais consciência.',
+      body: 'Uma empresa B-Corp de geografia e turismo. Você pergunta sobre um país e recebe um guia; se for assinante, a IA monta um roteiro com datas, orçamento e interesses.',
+      featH: 'O que tem dentro',
+      feats: [['Chatbot com Gemini 2.5 Pro', 'Responde dúvidas de geografia e turismo e gera guias de viagem.'],
+        ['Roteiro sob medida', 'A partir de destino, datas, número de pessoas, orçamento e interesses.'],
+        ['Contas de verdade', 'Cadastro e login com senha criptografada, sessões e páginas protegidas.'],
+        ['Ranking de cidades', 'Notas dos usuários salvas no MongoDB, e planos de R$ 5 a R$ 20.']],
+      facts: [['Meu papel', 'Co-fundador & Estrategista'], ['Equipe', 'Julya Vitória e Gabriel Milanez'], ['Back-end', 'Node, Express 5, MongoDB'], ['IA', 'Google Gemini 2.5 Pro']],
+      shots: [['img/geo-hero.webp', 'Início'], ['img/geo-personalizar.webp', 'Roteiro personalizado'], ['img/geo-tours.webp', 'Destinos e tours']] },
+    { mark: 'seg', eyebrow: '05 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
+      lede: 'O site de uma corretora de seguros com mais de 25 anos de mercado, contado como um filme.',
+      body: 'Conforme o visitante rola a página, um carro atravessa a cena e cada cobertura do seguro auto aparece no momento certo.',
+      quote: { q: 'Proteção do tamanho do Atlântico.', by: 'O slogan da corretora, que guia o site inteiro.' },
+      featH: 'O que tem dentro',
+      feats: [['Seguro auto em cenas', 'Colisão e danos, roubo e furto, assistência 24h, carro reserva e guincho, e cobertura para terceiros.'],
+        ['Um filme de 80 segundos', '“Lá fora, tempestade.” A proteção explicada em vídeo, com opção de assistir com som.'],
+        ['Todos os ramos', 'Residencial, vida, empresarial, planos de saúde, consórcios e outros seguros.'],
+        ['Cotação sem atrito', 'Botão “Cotar agora” sempre à mão e WhatsApp fixo na tela.']],
+      facts: [],
+      shots: [['img/atl-home.webp', 'Início'], ['img/atl-tempestade.webp', 'O filme — tempestade'], ['img/atl-guincho.webp', 'Carro reserva e guincho'], ['img/atl-ramos.webp', 'Todos os ramos']] }
+  ];
+  var detBody = $('#detBody'), lb = $('#lb'), lbImg = $('img', lb), lbCap = $('figcaption', lb), lbShots = [], lbAt = 0, detFor = -1;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  function renderDetails(i) {
+    var d = DETAILS[i], c = CASES[i]; if (!d) return;
+    if (detFor !== i) {
+      detFor = i;
+      var h = '<span class="mark" aria-hidden="true">' + d.mark + '</span>' +
+        '<span class="eyebrow">' + esc(d.eyebrow) + '</span>' +
+        '<h2>' + esc(d.name[0]) + '<em>' + esc(d.name[1]) + '</em></h2>' +
+        '<p class="lede">' + esc(d.lede) + '</p><p>' + esc(d.body) + '</p>' +
+        '<div class="links">' + c.links.map(function (l) { return '<a href="' + l[1] + '" target="_blank" rel="noopener">' + esc(l[0]) + '</a>'; }).join('') + '</div>';
+      if (d.quote) h += '<blockquote class="tile hero-card"><q>' + esc(d.quote.q) + '</q><cite>' + esc(d.quote.by) + '</cite></blockquote>';
+      if (d.big) h += '<div class="tile hero-card big"><b>' + esc(d.big.n) + '</b><div><small>' + esc(d.big.k) + '</small><span>' + esc(d.big.t) + '</span></div></div>';
+      h += '<h3>' + esc(d.featH) + '</h3><div class="bento' + (d.reel ? ' has-reel' : '') + (d.feats.length % 2 ? ' odd' : '') + '">';
+      if (d.reel) h += '<figure class="tile reel"><video src="' + d.reel.src + '" poster="' + d.reel.poster + '" controls playsinline preload="none"></video><figcaption>' + esc(d.reel.cap) + '</figcaption></figure>';
+      h += d.feats.map(function (f, k) { return '<div class="tile feat"><i>' + ('0' + (k + 1)).slice(-2) + '</i><strong>' + esc(f[0]) + '</strong><span>' + esc(f[1]) + '</span></div>'; }).join('');
+      h += '</div>';
+      if (d.facts.length) h += '<dl class="facts">' + d.facts.map(function (f) { return '<div><dt>' + esc(f[0]) + '</dt><dd>' + esc(f[1]) + '</dd></div>'; }).join('') + '</dl>';
+      h += '<h3>Mais telas <span>clique para ampliar</span></h3><div class="stack" style="--n:' + d.shots.length + '">' +
+        d.shots.map(function (s, k) { return '<button type="button" style="--i:' + k + '" data-shot="' + k + '" aria-label="Ampliar: ' + esc(s[1]) + '"><img src="' + s[0] + '" alt="" loading="lazy"><small>' + esc(s[1]) + '</small></button>'; }).join('') + '</div>';
+      h += '<div class="det-nav">' + (i > 0 ? '<button type="button" class="btn" data-det="' + (i - 1) + '">← ' + esc(DETAILS[i - 1].name.join('')) + '</button>' : '<span></span>') +
+        (i < DETAILS.length - 1 ? '<button type="button" class="btn dark" data-det="' + (i + 1) + '">' + esc(DETAILS[i + 1].name.join('')) + ' →</button>' : '') + '</div>';
+      detBody.innerHTML = h;
+      lbShots = d.shots;
+      var rv = $('video', detBody);
+      if (rv) rv.addEventListener('play', function () { var v = $('video', slots[cur]); if (v) v.pause(); });
+    }
+    if (!RM) $$('.eyebrow, h2, .lede, .tile, .facts > div, .stack button', detBody).forEach(function (el, k) {
+      el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: 600, delay: 120 + Math.min(k, 14) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
+    });
+  }
+  function stopDetails() { $$('video', detBody).forEach(function (v) { v.pause(); }); }
+  function openLb(k) {
+    lbAt = (k + lbShots.length) % lbShots.length;
+    lbImg.src = lbShots[lbAt][0]; lbCap.textContent = lbShots[lbAt][1] + '  ·  ' + (lbAt + 1) + ' / ' + lbShots.length;
+    if (!lb.classList.contains('on')) { lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false'); setTimeout(function () { $('.lb-x', lb).focus({ preventScroll: true }); }, 30); }
+  }
+  function closeLb() { if (!lb.classList.contains('on')) return false; lb.classList.remove('on'); lb.setAttribute('aria-hidden', 'true'); return true; }
+  D.addEventListener('click', function (e) {
+    var s = e.target.closest('[data-shot]'); if (s) { openLb(+s.dataset.shot); return; }
+    var n = e.target.closest('[data-det]');
+    if (n) { var j = +n.dataset.det; stopDetails(); renderDetails(j); $('#detalhes').scrollTop = 0; if (j !== cur && !busy && mode === 'case') swapTo(j); return; }
+    var b = e.target.closest('[data-lb]');
+    if (b) { if (b.dataset.lb === 'x') closeLb(); else openLb(lbAt + (+b.dataset.lb)); return; }
+    if (e.target === lb || e.target.tagName === 'FIGURE' && e.target.parentNode === lb) closeLb();
+  });
+  addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') { closeLb(); e.stopImmediatePropagation(); e.preventDefault(); }
+    else if (e.key === 'ArrowRight') { openLb(lbAt + 1); e.stopImmediatePropagation(); e.preventDefault(); }
+    else if (e.key === 'ArrowLeft') { openLb(lbAt - 1); e.stopImmediatePropagation(); e.preventDefault(); }
+  }, true);
+  // brilho que segue o mouse nos cartões
+  D.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.tile'); if (!c) return;
+    var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, { passive: true });
+
+  /* ================= sobre mim: números e "como eu trabalho" ================= */
+  var counted = false;
+  function countUp() {
+    var nums = $$('#sobre .stats b[data-to]');
+    function run() {
+      nums.forEach(function (b, k) {
+        var to = +b.dataset.to, from = +(b.dataset.from || 0), t0 = 0, dur = 1400 + k * 150;
+        if (RM) { b.textContent = to; return; }
+        b.textContent = from;
+        setTimeout(function () {
+          requestAnimationFrame(function f(now) {
+            if (!t0) t0 = now; var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 4);
+            b.textContent = Math.round(from + (to - from) * e);
+            if (t < 1) requestAnimationFrame(f);
+          });
+        }, 350);
+      });
+    }
+    if (!counted && window.fetch) {
+      counted = true;
+      fetch('https://api.github.com/users/natanaelmgs04').then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (u) { if (u && u.public_repos) $('#repoCount').dataset.to = u.public_repos; }).catch(function () {}).then(run);
+    } else run();
+  }
+  var proc = $('#sobre .proc');
+  if (proc) {
+    var sob = $('#sobre');
+    var io = new IntersectionObserver(function (es) { es.forEach(function (en) { if (en.isIntersecting) en.target.classList.add('in'); }); }, { root: sob, threshold: .6 });
+    $$('li', proc).forEach(function (li) { io.observe(li); });
+    sob.addEventListener('scroll', function () {
+      var r = proc.getBoundingClientRect(), vh = innerHeight * .65;
+      proc.style.setProperty('--pp', Math.max(0, Math.min(1, (vh - r.top) / r.height)).toFixed(3));
+    }, { passive: true });
+  }
+
   /* ================= trilho de progresso: estúdio + projetos ================= */
   var rail = D.createElement('nav');
   rail.className = 'rail'; rail.setAttribute('aria-label', 'Onde você está');
@@ -514,7 +669,7 @@
     cd.className = 'cur-dot'; cr.className = 'cur-ring'; cr.appendChild(curTxt);
     D.body.appendChild(cd); D.body.appendChild(cr); root.classList.add('has-cur');
     var cx = innerWidth / 2, cy = innerHeight / 2, rx = cx, ry = cy, cRun = false;
-    var LABELS = [['#next, .screen-hit', 'próximo'], ['#prev', 'voltar'], ['.rail button', ''], ['.badge .hit', 'oi!']];
+    var LABELS = [['.stack button', 'ampliar'], ['.more', 'ver'], ['#next, .screen-hit', 'próximo'], ['#prev', 'voltar'], ['.rail button', ''], ['.badge .hit', 'oi!']];
     function curLoop() {
       rx += (cx - rx) * (RM ? 1 : .2); ry += (cy - ry) * (RM ? 1 : .2);
       cr.style.transform = 'translate3d(' + rx + 'px,' + ry + 'px,0)';
