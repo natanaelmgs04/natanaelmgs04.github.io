@@ -147,7 +147,7 @@ img { display: block; }
 .tag:hover { transform: translateY(calc(var(--n) * -2)) rotate(-1.5deg); box-shadow: 0 calc(var(--n) * 5) 0 rgba(0,0,0,.22), 0 calc(var(--n) * 10) calc(var(--n) * 18) rgba(0,0,0,.2); }
 .tag:active { transform: translateY(calc(var(--n) * 1)); box-shadow: 0 calc(var(--n) * 1) 0 rgba(0,0,0,.2); }
 .tag[aria-current="true"] { background: var(--amber); }
-.logo { left: 50%; top: calc(var(--n) * 14); transform: translateX(-50%); font-weight: 600; font-size: calc(var(--n) * 19); letter-spacing: .14em; opacity: 0; pointer-events: none; transition: opacity .4s; }
+.logo { left: 50%; top: calc(var(--n) * 14); transform: translateX(-50%); font-weight: 600; font-size: calc(var(--n) * 17); letter-spacing: .12em; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .4s; }
 .is-case .logo { opacity: 1; pointer-events: auto; }
 .hint {
   left: 50%; bottom: calc(var(--n) * 22); transform: translateX(-50%); display: flex; align-items: center; gap: calc(var(--n) * 12);
@@ -328,7 +328,6 @@ img { display: block; }
 .panel::-webkit-scrollbar-thumb { border: 3px solid var(--paper); border-radius: 99px; background: linear-gradient(180deg, #ffb15c, #c4501c); }
 .lab::-webkit-scrollbar-thumb { border: 3px solid #0e0f12; border-radius: 99px; background: linear-gradient(180deg, #ffb15c, #c4501c); }
 .panel::-webkit-scrollbar-thumb:hover, .lab::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #ffd09a, #e0782f); }
-.panel .readbar { position: sticky; top: 0; display: block; height: 4px; margin: -64px calc(clamp(22px, 4vw, 52px) * -1) 60px; background: linear-gradient(90deg, #ffb15c, #c4501c); transform-origin: 0 50%; transform: scaleX(var(--rp, 0)); z-index: 2; }
 
 @media (max-width: 820px) {
   .rail { top: auto; bottom: calc(env(safe-area-inset-bottom, 0px) + 74px); right: 50%; transform: translateX(50%); flex-direction: row; gap: 8px; }
@@ -339,8 +338,7 @@ img { display: block; }
   .rail button.on i { width: 22px; transform: none; box-shadow: 0 0 10px rgba(255,177,92,.9); }
   .rail:not(.show) { display: none; }
   .is-case .rail { display: flex; }
-  .panel .readbar { margin: -58px calc(clamp(22px, 4vw, 52px) * -1) 54px; }
-}
+  }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -447,7 +445,7 @@ img { display: block; }
     <a class="tag" href="#sobre" data-panel="sobre">sobre mim</a>
     <a class="tag" href="#contato" data-panel="contato">vamos conversar</a>
   </nav>
-  <button class="logo" type="button" data-go="hero">NATANAEL</button>
+  <button class="logo" type="button" data-go="hero">NATANAEL MARTINS GOMES SANTOS</button>
 
   <div class="m-only m-wm pre" aria-hidden="true">
     <svg viewBox="0 0 1440 240"><defs><linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff3ea" stop-opacity=".92"/><stop offset="1" stop-color="#ffd9bf" stop-opacity=".3"/></linearGradient></defs>

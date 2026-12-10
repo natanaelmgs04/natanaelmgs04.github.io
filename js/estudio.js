@@ -466,7 +466,8 @@
 
   /* profundidade: as camadas da foto andam em velocidades diferentes com o mouse */
   var par = { x: 0, y: 0, tx: 0, ty: 0, run: false };
-  var layers = [[plate, .35], [wm, .9], [cut, 1.5], [badge, 2.1], [script, 2.4]];
+  // a foto de fundo e o recorte andam juntos (o fundo também tem a pessoa: se separarem, aparece um contorno duplicado)
+  var layers = [[plate, .5], [cut, .5], [wm, 1.2], [badge, 2.1], [script, 2.4]];
   if (matchMedia('(pointer: fine)').matches && !RM) {
     addEventListener('pointermove', function (e) {
       par.tx = e.clientX / innerWidth - .5; par.ty = e.clientY / innerHeight - .5;
@@ -505,16 +506,6 @@
     var b = e.target.closest('button'); if (!b || busy) return;
     var k = +b.dataset.k;
     if (k === 0) toHero(); else if (mode === 'hero') toCase(k - 1); else swapTo(k - 1);
-  });
-
-  /* barra de leitura dos painéis */
-  $$('.panel').forEach(function (p) {
-    var bar = D.createElement('i'); bar.className = 'readbar'; bar.setAttribute('aria-hidden', 'true');
-    p.insertBefore(bar, p.firstChild);
-    p.addEventListener('scroll', function () {
-      var m = p.scrollHeight - p.clientHeight;
-      bar.style.setProperty('--rp', m > 0 ? (p.scrollTop / m).toFixed(3) : 0);
-    }, { passive: true });
   });
 
   /* ================= cursor próprio ================= */
