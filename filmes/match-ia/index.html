@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>match.IA — o filme do site</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/explainer.css">
+<style>
+  html, body { background: transparent; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; overflow-x: hidden; }
+  .reveal { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .xv-section { padding: 0 !important; width: 100%; }
+  .xv-section .container { max-width: none; padding: 0; }
+  .xv-section .section-head, .xv-chapters, .xv-transcript { display: none !important; }
+  .xv { margin: 0 !important; }
+  /* dentro da tela do notebook: o palco ocupa a janela inteira e a barra fica embaixo */
+  html, body { height: 100%; overflow: hidden; }
+  body { display: block; background: #f6f3ee; }
+  .xv-section, .xv-section .container { height: 100%; }
+  .xv { height: 100%; max-width: none !important; display: flex; flex-direction: column; padding: 0 !important; border-radius: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .xv::before { display: none; }
+  .xv-stage { aspect-ratio: auto !important; flex: 1 1 auto; min-height: 0; border-radius: 0 !important; }
+  .xv-bar { flex: none; padding: 4px 10px 5px !important; }
+  /* no portfólio, a transcrição fica no DOM (o player lê as falas dela), só não aparece */
+</style>
+</head>
+<body>
+  <!-- PARA CLIENTES / ARQUITETOS — vídeo explicativo animado (assets/js/explainer-video.js).
+       Cada cena é uma peça do vídeo; as falas ficam na transcrição logo abaixo
+       (fonte única: o player lê as falas dela, e quem não usa o player lê ali). -->
+  <section class="section xv-section" id="para-clientes-e-arquitetos">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Para clientes e arquitetos</span>
+        <h2>O que o match.IA faz por você, numa conversa rápida</h2>
+        <p>Dê o play: a gente conversa com você e mostra como ajudamos quem vai construir ou reformar e quem projeta.</p>
+      </div>
+
+      <div class="xv reveal" data-xv tabindex="0" role="region" aria-label="Vídeo: o que o match.IA faz por clientes e arquitetos">
+        <div class="xv-stage" data-xv-stage>
+          <div class="xv-bg" aria-hidden="true"><i class="xv-blob xv-blob--a"></i><i class="xv-blob xv-blob--b"></i><i class="xv-light"></i><i class="xv-grain"></i></div>
+
+          <!-- 0 · abertura -->
+          <div class="xv-scene xv-scene--intro" data-scene="intro" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">match.IA explica</span>
+              <h3 class="xv-title fx" data-at=".25">Dois lados, <em>um match</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-duo">
+                <div class="xv-person xv-glass fx fx-left" data-at=".5">
+                  <span class="xv-avatar xv-avatar--t"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.6a7.4 7.4 0 0 1 14.8 0"/></svg></span>
+                  <b>Você, cliente</b><small>quer construir ou reformar</small>
+                </div>
+                <svg class="xv-link" viewBox="0 0 440 300" aria-hidden="true"><path class="fx fx-draw" data-at="1.1" data-d="1.2" pathLength="1" d="M150 66 C 230 66, 220 110, 220 150 C 220 190, 210 234, 290 234"/></svg>
+                <div class="xv-core fx fx-pop" data-at="1.7"><img src="assets/img/mark.png" alt="" width="40" height="40"></div>
+                <div class="xv-person xv-person--s xv-glass fx fx-right" data-at=".8">
+                  <span class="xv-avatar xv-avatar--s"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.6" r="3.9"/><path d="M4.6 20.6a7.4 7.4 0 0 1 14.8 0"/></svg></span>
+                  <b>Você, arquiteto</b><small>quer projetos que combinam</small>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 1 · cliente 01 -->
+          <div class="xv-scene" data-scene="c1" data-act="0" data-in="iris" data-from=".xv-core" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, cliente · 01</span>
+              <h3 class="xv-title fx" data-at=".2">Encontre seu <em>arquiteto ideal</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-match">
+                <div class="xv-chips">
+                  <span class="xv-chip fx fx-left" data-on="estilo">Contemporâneo</span>
+                  <span class="xv-chip fx fx-left" data-on="orcamento">Orçamento médio-alto</span>
+                  <span class="xv-chip fx fx-left" data-on="familia">Família com 2 filhos</span>
+                  <span class="xv-chip fx fx-left" data-on="familia+0.45">Muita luz natural</span>
+                </div>
+                <div class="xv-ring fx fx-pop" data-on="calculo-0.35" data-son="calculo" data-sd="1.6">
+                  <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="44"/><circle class="xv-ring-fill" cx="50" cy="50" r="44" pathLength="100"/></svg>
+                  <strong><span data-count="95" data-on="calculo" data-d="1.6">0</span>%</strong><small>compatível</small>
+                </div>
+                <div class="xv-archcard xv-glass fx fx-right" data-on="combinam">
+                  <span class="xv-avatar xv-avatar--photo">TY</span>
+                  <div><b>Teresa Younes</b><small>Contemporâneo · concreto, madeira e vidro</small></div>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 2 · cliente 02 -->
+          <div class="xv-scene" data-scene="c2" data-act="0" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, cliente · 02</span>
+              <h3 class="xv-title fx" data-at=".2">Mais <em>transparência</em> no processo</h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-panel xv-glass fx fx-pop" data-at=".4">
+                <div class="xv-panel-row"><small>Score de compatibilidade</small><b>95%</b></div>
+                <div class="xv-meter"><i class="fx-grow" data-son="score" data-sd="1.2" style="--w:.95"></i></div>
+                <div class="xv-panel-row xv-sug fx fx-left" data-on="sugestoes"><span class="xv-dot"></span>Integrar cozinha e sala</div>
+                <div class="xv-panel-row xv-sug fx fx-left" data-on="sugestoes+0.25"><span class="xv-dot"></span>Brises de madeira na fachada oeste</div>
+                <div class="xv-refs">
+                  <span class="fx fx-pop" data-on="referencias" style="background-image:url('assets/img/photos/photo-1600566753190-17f0baa2a6c3.webp')"></span>
+                  <span class="fx fx-pop" data-on="referencias+0.15" style="background-image:url('assets/img/photos/photo-1600210492486-724fe5c67fb0.webp')"></span>
+                  <span class="fx fx-pop" data-on="referencias+0.3" style="background-image:url('assets/img/photos/photo-1586023492125-27b2c045efd7.webp')"></span>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 3 · cliente 03 -->
+          <div class="xv-scene" data-scene="c3" data-act="0" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, cliente · 03</span>
+              <h3 class="xv-title fx" data-at=".2">Projetos alinhados <em>ao seu estilo</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-style">
+                <ul class="xv-checks xv-glass fx" data-at=".4">
+                  <li class="fx fx-left" data-at=".8"><i class="xv-tick"></i>Contemporâneo</li>
+                  <li class="fx fx-left" data-at="1.1"><i class="xv-tick"></i>Cozinha aberta</li>
+                  <li class="fx fx-left" data-at="1.4"><i class="xv-tick"></i>Home office silencioso</li>
+                  <li class="fx fx-left" data-at="1.7"><i class="xv-tick"></i>Madeira e tons terrosos</li>
+                </ul>
+                <svg class="xv-arrow" viewBox="0 0 60 20" aria-hidden="true"><path class="fx fx-draw" data-on="vira-0.25" data-d=".6" pathLength="1" d="M2 10 H52 M44 3 L54 10 L44 17"/></svg>
+                <div class="xv-board">
+                  <span class="fx fx-pop" data-on="vira" style="background-image:url('assets/img/photos/photo-1600585154340-be6161a56a0c.webp')"></span>
+                  <span class="fx fx-pop" data-on="vira+0.12" style="background-image:url('assets/img/photos/photo-1600607687939-ce8a6c25118c.webp')"></span>
+                  <span class="fx fx-pop" data-on="vira+0.24" style="background-image:url('assets/img/photos/photo-1600566753086-00f18fb6b3ea.webp')"></span>
+                  <span class="fx fx-pop" data-on="vira+0.36" style="background-image:url('assets/img/photos/photo-1600607687920-4e2a09cf159d.webp')"></span>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 4 · cliente 04 -->
+          <div class="xv-scene" data-scene="c4" data-act="0" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, cliente · 04</span>
+              <h3 class="xv-title fx" data-at=".2">Economia de <em>tempo e dinheiro</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-week xv-glass fx fx-pop" data-at=".4">
+                <div class="xv-week-head"><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span></div>
+                <div class="xv-week-grid">
+                  <i class="xv-slot fx" data-at=".7" data-son="menos" style="--c:1;--r:1"><span>Alinhamento</span><span>Tempo livre</span></i>
+                  <i class="xv-slot fx" data-at=".8" data-son="menos+0.12" style="--c:2;--r:2"><span>Alinhamento</span><span>Tempo livre</span></i>
+                  <i class="xv-meet fx" data-at=".9" style="--c:3;--r:1">Reunião com a arquiteta</i>
+                  <i class="xv-slot fx" data-at="1" data-son="menos+0.24" style="--c:4;--r:3"><span>Alinhamento</span><span>Tempo livre</span></i>
+                  <i class="xv-slot fx" data-at="1.1" data-son="menos+0.36" style="--c:5;--r:2"><span>Alinhamento</span><span>Tempo livre</span></i>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 5 · cliente 05 -->
+          <div class="xv-scene xv-scene--wide" data-scene="c5" data-act="0" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, cliente · 05</span>
+              <h3 class="xv-title fx" data-at=".2">Personalizado <em>do início ao fim</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-journey">
+                <svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path class="fx fx-draw" data-at=".6" data-d="3" data-ease="linear" pathLength="1" d="M20 20 H380"/></svg>
+                <div class="xv-step fx fx-pop" data-at=".6" style="--sx:5%"><i>1</i><span>Questionário</span></div>
+                <div class="xv-step fx fx-pop" data-at="1.6" style="--sx:35%"><i>2</i><span>Match</span></div>
+                <div class="xv-step fx fx-pop" data-at="2.6" style="--sx:65%"><i>3</i><span>Projeto</span></div>
+                <div class="xv-step fx fx-pop" data-at="3.6" style="--sx:95%"><i>4</i><span>Acompanhamento</span></div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 6 · ponte para o arquiteto -->
+          <div class="xv-scene xv-scene--bridge xv-scene--photo" data-scene="bridge" data-act="1" data-in="wipe" aria-hidden="true">
+            <div class="xv-photo" aria-hidden="true" style="background-image:url('assets/img/photos/photo-1503387762-592deb58ef4e.webp')"></div>
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto</span>
+              <h3 class="xv-title fx" data-at=".3">IA como sua <em>parceira-chave</em></h3>
+            </div>
+            <div class="xv-visual"></div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 7 · arquiteto 01 -->
+          <div class="xv-scene" data-scene="a1" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 01</span>
+              <h3 class="xv-title fx" data-at=".2">Preserve sua <em>identidade autoral</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-sign xv-paper fx fx-pop" data-at=".4">
+                <svg viewBox="0 0 300 110" aria-hidden="true"><path class="fx fx-draw" data-at=".9" data-d="2.2" data-pen="xvPen" pathLength="1" d="M14 78 C 30 20, 52 18, 46 66 C 42 92, 70 40, 82 52 C 92 62, 96 76, 110 54 C 122 34, 128 70, 142 62 C 156 54, 160 34, 176 48 C 190 60, 196 82, 214 58 C 228 40, 240 46, 252 60 C 262 72, 276 64, 290 50"/><path class="fx fx-draw" data-at="3" data-d=".5" pathLength="1" d="M40 96 H262"/><circle id="xvPen" class="xv-pen" r="3.4" cx="14" cy="78"/></svg>
+                <div class="xv-tags">
+                  <span class="fx" data-at="3.2">estilo aprendido</span>
+                  <span class="fx" data-at="3.4">assinatura sua</span>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 8 · arquiteto 02 -->
+          <div class="xv-scene" data-scene="a2" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 02</span>
+              <h3 class="xv-title fx" data-at=".2">Acelere <em>pesquisa e criação</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-fan">
+                <div class="xv-card xv-glass fx fx-mb" data-on="conceitos" data-ease="spring" style="--rot:-7deg"><small>Conceito</small><b>Casa pátio com luz zenital</b></div>
+                <div class="xv-card xv-glass fx fx-mb" data-on="materiais" data-ease="spring" style="--rot:0deg"><small>Materiais</small>
+                  <span class="xv-sw"><i style="background-image:url('assets/3d/textures/travertino/swatch.webp')"></i><i style="background-image:url('assets/3d/textures/carvalho-claro/swatch.webp')"></i><i style="background-image:url('assets/3d/textures/linho/swatch.webp')"></i></span></div>
+                <div class="xv-card xv-glass fx fx-mb" data-on="referencias" data-ease="spring" style="--rot:7deg"><small>Referências</small><span class="xv-ph" style="background-image:url('assets/img/photos/photo-1545324418-cc1a3fa10c00.webp')"></span></div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 9 · arquiteto 03 -->
+          <div class="xv-scene" data-scene="a3" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 03</span>
+              <h3 class="xv-title fx" data-at=".2">Entenda melhor <em>o cliente</em></h3>
+            </div>
+            <div class="xv-visual">
+              <dl class="xv-brief xv-paper fx fx-pop" data-at=".4">
+                <div class="fx fx-left" data-on="estilo"><dt>Estilo</dt><dd>Contemporâneo</dd></div>
+                <div class="fx fx-left" data-on="orcamento"><dt>Orçamento</dt><dd>Médio-alto</dd></div>
+                <div class="fx fx-left" data-on="familia"><dt>Família</dt><dd>Casal e 2 filhos</dd></div>
+                <div class="fx fx-left" data-on="tudo"><dt>Prioridades</dt><dd>Integração e luz natural</dd></div>
+              </dl>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 10 · arquiteto 04 -->
+          <div class="xv-scene" data-scene="a4" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 04</span>
+              <h3 class="xv-title fx" data-at=".2">Sugestões de <em>materiais e layouts</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-lib">
+                <div class="xv-mats">
+                  <figure class="fx fx-pop" data-on="materiais"><i style="background-image:url('assets/3d/textures/travertino/swatch.webp')"></i><figcaption>Travertino</figcaption></figure>
+                  <figure class="fx fx-pop" data-on="materiais+0.12"><i style="background-image:url('assets/3d/textures/carvalho-mel/swatch.webp')"></i><figcaption>Carvalho</figcaption></figure>
+                  <figure class="fx fx-pop" data-on="materiais+0.24"><i style="background-image:url('assets/3d/textures/cimento-queimado/swatch.webp')"></i><figcaption>Cimento</figcaption></figure>
+                  <figure class="fx fx-pop" data-on="materiais+0.36"><i style="background-image:url('assets/3d/textures/linho-salvia/swatch.webp')"></i><figcaption>Linho</figcaption></figure>
+                  <figure class="fx fx-pop" data-on="materiais+0.48"><i style="background-image:url('assets/3d/textures/terracota/swatch.webp')"></i><figcaption>Terracota</figcaption></figure>
+                  <figure class="fx fx-pop" data-on="materiais+0.6"><i style="background-image:url('assets/3d/textures/marmore-branco/swatch.webp')"></i><figcaption>Mármore</figcaption></figure>
+                </div>
+                <div class="xv-plan xv-paper fx" data-on="layouts-0.5">
+                  <svg viewBox="0 0 160 110" aria-hidden="true"><path class="fx fx-draw" data-on="layouts-0.2" data-d="1.8" pathLength="1" d="M8 8 H152 V102 H8 Z M8 56 H70 M70 8 V40 M70 72 V102 M104 56 H152 M104 56 V78"/><path class="xv-plan-door fx fx-draw" data-on="conceito" data-d=".6" pathLength="1" d="M70 40 A 16 16 0 0 1 86 56"/></svg>
+                </div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 11 · arquiteto 05 -->
+          <div class="xv-scene" data-scene="a5" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 05</span>
+              <h3 class="xv-title fx" data-at=".2">Mais <em>produtividade</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-split xv-glass fx fx-pop" data-at=".4">
+                <small>Antes</small>
+                <div class="xv-split-bar fx" data-at=".7"><i style="flex:3">Briefing</i><i style="flex:2">Projeto</i></div>
+                <small>Com o match.IA</small>
+                <div class="xv-split-bar xv-split-bar--now fx" data-at="1.2" data-son="mais" data-sd="1.2"><i class="xv-shrink">Briefing</i><i class="xv-grow">Projeto</i></div>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 12 · arquiteto 06 -->
+          <div class="xv-scene" data-scene="a6" data-act="1" aria-hidden="true">
+            <div class="xv-head">
+              <span class="xv-kicker fx" data-at=".1">Para você, arquiteto · 06</span>
+              <h3 class="xv-title fx" data-at=".2">Mais <em>projetos fechados</em></h3>
+            </div>
+            <div class="xv-visual">
+              <ol class="xv-rank xv-glass fx fx-pop" data-at=".4" data-son="prioridade" data-sd="1.1">
+                <li style="--from:0;--to:1"><span>Estúdio A</span><b>81%</b></li>
+                <li style="--from:1;--to:2"><span>Estúdio B</span><b>78%</b></li>
+                <li class="xv-me" style="--from:3;--to:0"><span>Você</span><b>94%</b><em class="fx fx-pop" data-on="projetos" data-sound>Projeto fechado</em></li>
+                <li style="--from:2;--to:3"><span>Estúdio C</span><b>74%</b></li>
+              </ol>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- 13 · fechamento -->
+          <div class="xv-scene xv-scene--outro xv-scene--photo xv-scene--night" data-scene="outro" data-in="iris" data-from=".xv-me em" aria-hidden="true">
+            <div class="xv-photo" aria-hidden="true" style="background-image:url('assets/img/photos/photo-1600585154340-be6161a56a0c.webp')"></div>
+            <div class="xv-head">
+              <h3 class="xv-title fx" data-at=".5">Bora dar <em>o match?</em></h3>
+            </div>
+            <div class="xv-visual">
+              <div class="xv-cta">
+                <img class="xv-mark-img fx fx-pop fx-mb" data-at=".6" data-d=".9" data-sound src="assets/img/mark-light.png" alt="" width="512" height="468">
+                <b class="xv-wordmark fx fx-wipe" data-at="2.5" data-d=".7">match<span>.IA</span></b>
+                <p class="fx" data-at="2.9">A inteligência que conecta você ao arquiteto ideal.</p>
+                <div class="xv-cta-actions fx" data-at="3.2">
+                  <a href="cadastro.html?tipo=cliente" class="btn btn-primary btn-sm" tabindex="-1">Sou cliente</a>
+                  <a href="cadastro.html?tipo=arquiteto" class="btn btn-sage btn-sm" tabindex="-1">Sou arquiteto</a>
+                </div>
+                <button type="button" class="xv-replay fx" data-at="3.4" data-xv-replay tabindex="-1">Assistir de novo</button>
+              </div>
+            </div>
+            <div class="xv-chat" data-chat></div>
+          </div>
+
+          <!-- capa (antes do play) -->
+          <button type="button" class="xv-poster" data-xv-poster aria-label="Assistir o vídeo">
+            <span class="xv-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+            <span class="xv-poster-text"><b>Assistir o vídeo</b><small data-xv-length>com narração e legendas</small></span>
+          </button>
+        </div>
+
+        <div class="xv-bar" data-xv-bar>
+          <button type="button" class="xv-btn" data-xv-toggle aria-label="Reproduzir">
+            <svg class="xv-i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            <svg class="xv-i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          </button>
+          <span class="xv-time" data-xv-time>0:00</span>
+          <div class="xv-track">
+            <div class="xv-track-fill" data-xv-fill aria-hidden="true"></div>
+            <div class="xv-ticks" data-xv-ticks aria-hidden="true"></div>
+            <input type="range" class="xv-range" data-xv-range min="0" max="100" step="0.1" value="0" aria-label="Posição no vídeo">
+          </div>
+          <span class="xv-time xv-time--total" data-xv-total>0:00</span>
+          <div class="xv-speed">
+            <button type="button" class="xv-btn xv-btn--speed" data-xv-speed aria-haspopup="menu" aria-expanded="false" aria-label="Velocidade: normal" title="Velocidade">1×</button>
+            <div class="xv-speed-menu" data-xv-speed-menu role="menu" aria-label="Velocidade do vídeo" hidden>
+              <span class="xv-speed-title" aria-hidden="true">Velocidade</span>
+              <button type="button" role="menuitemradio" data-rate="0.5" aria-checked="false">0,5×</button>
+              <button type="button" role="menuitemradio" data-rate="0.75" aria-checked="false">0,75×</button>
+              <button type="button" role="menuitemradio" data-rate="1" aria-checked="true">Normal</button>
+              <button type="button" role="menuitemradio" data-rate="1.25" aria-checked="false">1,25×</button>
+              <button type="button" role="menuitemradio" data-rate="1.5" aria-checked="false">1,5×</button>
+              <button type="button" role="menuitemradio" data-rate="2" aria-checked="false">2×</button>
+            </div>
+          </div>
+          <button type="button" class="xv-btn" data-xv-sound aria-label="Desligar narração" aria-pressed="true">
+            <svg class="xv-i-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="xv-wave" d="M15.5 9a4 4 0 0 1 0 6M17.8 6.8a7.2 7.2 0 0 1 0 10.4"/></svg>
+            <svg class="xv-i-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path class="xv-wave" d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
+          </button>
+          <button type="button" class="xv-btn" data-xv-full aria-label="Tela cheia">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="xv-wave" d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+          </button>
+        </div>
+        <p class="xv-sr" aria-live="polite" data-xv-live></p>
+      </div>
+
+      <div class="xv-chapters reveal">
+        <button type="button" class="xv-chapter" data-xv-jump="c1"><span class="xv-chapter-dot"></span><span><b>Para clientes</b><small>Mais assertividade, menos dor de cabeça</small></span></button>
+        <button type="button" class="xv-chapter xv-chapter--s" data-xv-jump="bridge"><span class="xv-chapter-dot"></span><span><b>Para arquitetos</b><small>IA como sua parceira-chave</small></span></button>
+      </div>
+
+      <details class="xv-transcript reveal">
+        <summary>Ler a transcrição do vídeo</summary>
+        <div class="xv-transcript-body" data-xv-script>
+          <p data-line="intro" data-who="ia">Oi! Aqui é o match.IA. Deixa eu te mostrar, rapidinho, como a gente ajuda quem quer construir e quem projeta.</p>
+          <p data-line="intro" data-who="voce">Pode mostrar!</p>
+
+          <h3>Para clientes: mais assertividade, menos dor de cabeça</h3>
+          <h4>Encontre seu arquiteto ideal</h4>
+          <p data-line="c1" data-who="ia">Você me conta seu estilo, seu orçamento e o que a sua família precisa. Eu calculo quais arquitetos combinam de verdade com você.</p>
+          <h4>Mais transparência no processo</h4>
+          <p data-line="c2" data-who="ia">E você acompanha tudo: o score, as sugestões e as referências que a IA gerou pra você.</p>
+          <h4>Projetos alinhados ao seu estilo</h4>
+          <p data-line="c3" data-who="ia">O que você escolhe no cadastro vira critério de verdade, do estilo aos detalhes do dia a dia.</p>
+          <h4>Economia de tempo e dinheiro</h4>
+          <p data-line="c4" data-who="ia">Resultado: menos reuniões de alinhamento, e mais tempo e dinheiro pro que importa.</p>
+          <h4>Experiência personalizada do início ao fim</h4>
+          <p data-line="c5" data-who="ia">Do questionário ao acompanhamento do projeto, tudo é pensado pra você.</p>
+          <p data-line="c5" data-who="voce">Legal! E se eu for arquiteto?</p>
+
+          <h3>Para arquitetos: IA como sua parceira-chave</h3>
+          <p data-line="bridge" data-who="ia">Aí a IA vira sua parceira de trabalho. Olha só.</p>
+          <h4>Preserve sua identidade autoral</h4>
+          <p data-line="a1" data-who="ia">A IA aprende o seu estilo, mas não substitui a sua assinatura. A criação continua sua.</p>
+          <h4>Acelere pesquisa e criação</h4>
+          <p data-line="a2" data-who="ia">Ela acelera a pesquisa e sugere conceitos, materiais e referências sob medida pra cada projeto.</p>
+          <h4>Entenda melhor o perfil do cliente</h4>
+          <p data-line="a3" data-who="ia">Você recebe o perfil do cliente organizado: estilo, orçamento e família, tudo num só lugar.</p>
+          <h4>Sugestões de materiais e layouts</h4>
+          <p data-line="a4" data-who="ia">E tem um banco de materiais integrado, com sugestões de materiais e layouts pra adiantar o conceito.</p>
+          <h4>Aumente produtividade e eficiência</h4>
+          <p data-line="a5" data-who="ia">Menos tempo em briefing, mais tempo projetando.</p>
+          <h4>Mais conversões e projetos fechados</h4>
+          <p data-line="a6" data-who="ia">Quem combina com o cliente aparece com prioridade nos resultados. Mais conversas viram projetos fechados.</p>
+
+          <p data-line="outro" data-who="ia">O cliente encontra quem entende o que ele quer. O arquiteto, quem valoriza o seu trabalho. Bora dar o match?</p>
+          <p data-line="outro" data-who="voce">Bora!</p>
+        </div>
+      </details>
+    </div>
+  </section>
+<script src="assets/js/explainer-video.js"></script>
+</body>
+</html>
