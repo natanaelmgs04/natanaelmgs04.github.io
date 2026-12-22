@@ -8,7 +8,7 @@
   var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var EASE = 'cubic-bezier(.2,.8,.2,1)', IO = 'cubic-bezier(.65,0,.35,1)', ACC = 'cubic-bezier(.5,0,.75,0)';
   var FW = 1440, FH = 966;
-  var LAP = { x: 1035, y: 500, w: 280 };            // o notebook na foto, em unidades do quadro
+  var LAP = { x: 1012, y: 489.5, w: 288 };            // o notebook na foto, em unidades do quadro
   function isMob() { return innerWidth <= 820; }
   function k(ms) { return RM ? 0 : ms; }
   function anim(el, kf, o) {
@@ -104,104 +104,22 @@
     root.style.setProperty('--bz', Math.round(r.w * .03) + 'px');
   }
 
-  /* ================= 3D: o notebook ================= */
+  /* ================= 3D: o notebook (modelo em notebook.js) ================= */
   var G = null;
-  function makeGL() {
-    var T = window.THREE;
-    if (!T || !T.RoomEnvironment) return null;
-    var r;
-    try { r = new T.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch (e) { return null; }
-    if (!r.getContext()) return null;
-    r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
-    r.outputEncoding = T.sRGBEncoding; r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.08;
-    var FOV = 12, TAN = Math.tan(FOV * Math.PI / 360);
-    var scene = new T.Scene(), cam = new T.PerspectiveCamera(FOV, 1, .1, 400);
-    var pm = new T.PMREMGenerator(r);
-    scene.environment = pm.fromScene(new T.RoomEnvironment(), .04).texture;
-    var key = new T.DirectionalLight(0xfff1e2, 1.5); key.position.set(-4, 6, 8); scene.add(key);
-    var rim = new T.DirectionalLight(0xff9a50, 1.4); rim.position.set(6, 2, -6); scene.add(rim);
-    var fill = new T.DirectionalLight(0xffc89a, .5); fill.position.set(0, -6, 4); scene.add(fill);
-    var aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
-
-    function slab(w, h, rad, depth, bevel) {
-      var s = new T.Shape(), x = -w / 2, y = -h / 2;
-      s.moveTo(x + rad, y); s.lineTo(x + w - rad, y); s.quadraticCurveTo(x + w, y, x + w, y + rad);
-      s.lineTo(x + w, y + h - rad); s.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
-      s.lineTo(x + rad, y + h); s.quadraticCurveTo(x, y + h, x, y + h - rad);
-      s.lineTo(x, y + rad); s.quadraticCurveTo(x, y, x + rad, y);
-      var g = new T.ExtrudeGeometry(s, { depth: depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 4, curveSegments: 14 });
-      g.translate(0, 0, -depth / 2); return g;
-    }
-    function keyboard() {
-      var c = D.createElement('canvas'); c.width = 1024; c.height = 400;
-      var x = c.getContext('2d'); x.fillStyle = '#1a1b1e'; x.fillRect(0, 0, 1024, 400);
-      var y = 10, kh = 58, gap = 8;
-      function kk(px, py, w, h) {
-        x.fillStyle = '#0c0d0f'; x.beginPath(); var q = 7;
-        x.moveTo(px + q, py); x.arcTo(px + w, py, px + w, py + h, q); x.arcTo(px + w, py + h, px, py + h, q); x.arcTo(px, py + h, px, py, q); x.arcTo(px, py, px + w, py, q); x.fill();
-        x.fillStyle = 'rgba(255,255,255,.07)'; x.fillRect(px + 6, py + 3, w - 12, 2);
-      }
-      [14, 14, 14, 13, 12].forEach(function (n) { var kw = (1024 - 20 - gap * (n - 1)) / n; for (var i = 0; i < n; i++) kk(10 + i * (kw + gap), y, kw, kh); y += kh + gap; });
-      kk(10, y, 1004, kh);
-      var t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = aniso; return t;
-    }
-    var ALU = new T.MeshStandardMaterial({ color: 0xc9ccd0, metalness: 1, roughness: .34 });
-    var g = new T.Group();
-    var base = new T.Mesh(slab(3.2, 2.2, .13, .07, .015), ALU); base.rotation.x = -Math.PI / 2; g.add(base);
-    var kb = new T.Mesh(new T.PlaneGeometry(2.86, 1.12), new T.MeshStandardMaterial({ map: keyboard(), roughness: .7, metalness: .1 }));
-    kb.rotation.x = -Math.PI / 2; kb.position.set(0, .0512, -.36); g.add(kb);
-    var pad = new T.Mesh(new T.PlaneGeometry(1.15, .7), new T.MeshStandardMaterial({ color: 0xb8bbbf, metalness: 1, roughness: .22 }));
-    pad.rotation.x = -Math.PI / 2; pad.position.set(0, .0512, .64); g.add(pad);
-    var lid = new T.Group(); lid.position.set(0, .052, -1.08); g.add(lid);
-    var shell = new T.Mesh(slab(3.2, 2.12, .13, .035, .012), ALU); shell.position.set(0, 1.06, -.03); lid.add(shell);
-    var bezel = new T.Mesh(new T.PlaneGeometry(3.1, 2.02), new T.MeshStandardMaterial({ color: 0x050506, metalness: .3, roughness: .12 }));
-    bezel.position.set(0, 1.06, .001); lid.add(bezel);
-    var glass = new T.Mesh(new T.PlaneGeometry(2.98, 1.8625), new T.MeshStandardMaterial({ color: 0x020203, metalness: .2, roughness: .08, emissive: 0x050507 }));
-    glass.position.set(0, 1.075, .003); lid.add(glass);
-    // a origem do grupo fica no centro da tela com a tampa em pé
-    g.position.set(0, -1.127, 1.08);
-    var rig = new T.Group(); rig.add(g); scene.add(rig);
-
-    var W = 1, H = 1;
-    function size() {
-      W = innerWidth; H = innerHeight;
-      r.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix();
-    }
-    size();
-    var qA = new T.Quaternion(), qB = new T.Quaternion(), eu = new T.Euler();
-    function quat(rot, out) { eu.set(rot[0], rot[1], rot[2], 'ZYX'); return out.setFromEuler(eu); }
-    function apply(p) {   // p: {px, py, pw, rot:[x,y,z], lid}
-      var d = 2.98 * H / (p.pw * 2 * TAN), wpp = 2 * d * TAN / H;
-      rig.position.set((p.px - W / 2) * wpp, (H / 2 - p.py) * wpp, -d);
-      if (p.q) rig.quaternion.copy(p.q); else quat(p.rot, rig.quaternion);
-      lid.rotation.x = p.lid || 0;
-    }
-    return {
-      size: size, apply: apply,
-      render: function () { r.render(scene, cam); },
-      lerp: function (a, b, e, arc) {
-        quat(a.rot, qA); quat(b.rot, qB);
-        return {
-          px: a.px + (b.px - a.px) * e,
-          py: a.py + (b.py - a.py) * e - Math.sin(Math.PI * e) * (arc || 0),
-          pw: a.pw * Math.pow(b.pw / a.pw, e),
-          q: qA.clone().slerp(qB, e),
-          lid: a.lid + (b.lid - a.lid) * e
-        };
-      }
-    };
-  }
   function ensureGL() {
-    if (G === null) { G = makeGL() || false; if (!G) root.classList.add('no-gl'); }
+    if (G === null) { G = (window.makeNotebook && makeNotebook(canvas)) || false; root.classList.add(G ? 'has-gl' : 'no-gl'); }
     return G;
   }
   // pose do notebook 3D por cima do notebook da foto (costas da tampa para a câmera)
-  var HERO_ROT = [0.05, Math.PI + 0.8, 0.08], HERO_LID = -0.1;
+  var HERO_ROT = [-0.113, 3.988, 0.098], HERO_LID = -0.214;   // calculado pelos cantos da tampa na foto
   function heroLap(p) {
     p = p || heroP;
-    return { px: p.x + LAP.x * p.s, py: p.y + LAP.y * p.s, pw: LAP.w * p.s, rot: HERO_ROT, lid: HERO_LID };
+    return { px: p.x + LAP.x * p.s, py: p.y + LAP.y * p.s, pw: LAP.w * p.s, rot: HERO_ROT, lid: HERO_LID, wake: 0 };
   }
-  function caseLap() { var r = caseRect(); return { px: r.cx, py: r.cy, pw: r.w, rot: [0, 0, 0], lid: 0 }; }
+  function caseLap() { var r = caseRect(); return { px: r.cx, py: r.cy, pw: r.w, rot: [0, 0, 0], lid: 0, wake: 1 }; }
+  // a imagem que já aparece acesa na tela 3D antes de o projeto carregar por cima
+  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
+  function lightUp(i) { if (G) G.screen(SHOTS[i], SHOTS[i] ? '#000' : '#0e0f12'); }
   function fly(a, b, dur, arc, onT) {
     return new Promise(function (res) {
       if (!G || RM) { if (G) { G.apply(b); G.render(); } onT && onT(1, 1); return res(); }
@@ -302,11 +220,14 @@
     if (busy || mode === 'case') return;
     busy = true; D.body.classList.add('busy');
     cur = target || 0; fillCase(cur);
-    var g = ensureGL();
+    var g = ensureGL(); lightUp(cur);
     heroOut();
     stage.classList.add('m-case');
     var p0 = heroPose(), p1 = zoomPose(p0, 2.3);
-    wait(240).then(function () {
+    // se clicarem antes de o modelo chegar, espera um pouco; se não vier, usa o notebook em CSS
+    var got = g ? Promise.race([g.ready, new Promise(function (r) { setTimeout(r, 6000); })]) : Promise.resolve(false);
+    Promise.all([got, wait(240)]).then(function (v) {
+      if (g && v[0] !== true) { g = G = false; root.classList.remove('has-gl'); root.classList.add('no-gl'); }
       frame.style.setProperty('--glide', '1.5s');
       frame.classList.add('glide'); place(p1);
       var fa = anim(frame, [{ opacity: 1, filter: 'blur(0px)' }, { opacity: 0, filter: 'blur(16px)' }], { duration: 1150, delay: 120, easing: IO, fill: 'forwards' });
@@ -322,7 +243,7 @@
     mode = 'case'; D.body.classList.add('is-case'); D.body.classList.remove('busy');
     putScreen(caseRect());
     screen.classList.add('on'); screen.style.opacity = 1;
-    anim(flash, [{ opacity: 0 }, { opacity: .55 }, { opacity: 0 }], { duration: 600, easing: 'ease-out', fill: 'none' });
+    anim(flash, [{ opacity: 0 }, { opacity: G ? .16 : .55 }, { opacity: 0 }], { duration: 600, easing: 'ease-out', fill: 'none' });
     showSlot(cur);
     anim(slots[cur], [{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], { duration: 700, fill: 'forwards' });
     playOnly(cur); caseIn(true); preload(cur + 1);
@@ -338,7 +259,7 @@
     var a = anim(slots[from], [{ opacity: 1 }, { opacity: 0 }], { duration: 350, fill: 'forwards' });
     Promise.all([caseOut(), fin(a)]).then(function () {
       stopAll();
-      cur = n; fillCase(n);
+      cur = n; fillCase(n); lightUp(n);
       if (isMob()) putScreen(caseRect());
       if (G && isMob()) { G.apply(caseLap()); G.render(); }
       showSlot(n);
@@ -477,13 +398,15 @@
   if (matchMedia('(pointer: fine)').matches && !RM) {
     addEventListener('pointermove', function (e) {
       par.tx = e.clientX / innerWidth - .5; par.ty = e.clientY / innerHeight - .5;
-      if (!par.run && mode === 'hero') { par.run = true; requestAnimationFrame(parLoop); }
+      if (!par.run && (mode === 'hero' || G)) { par.run = true; requestAnimationFrame(parLoop); }
     });
   }
   function parLoop() {
     par.x += (par.tx - par.x) * .08; par.y += (par.ty - par.y) * .08;
     layers.forEach(function (l) { l[0].style.translate = (-par.x * 14 * l[1]).toFixed(2) + 'px ' + (-par.y * 8 * l[1]).toFixed(2) + 'px'; });
-    if (mode === 'hero' && (Math.abs(par.tx - par.x) > .001 || Math.abs(par.ty - par.y) > .001)) requestAnimationFrame(parLoop);
+    // nos projetos a foto está escondida: quem reage ao mouse é a luz no metal
+    if (mode === 'case' && G && !busy && !panelOpen) { G.light(par.x, par.y); G.render(); }
+    if ((Math.abs(par.tx - par.x) > .001 || Math.abs(par.ty - par.y) > .001)) requestAnimationFrame(parLoop);
     else par.run = false;
   }
 
@@ -741,7 +664,7 @@
     fin(b).then(startSway);
     $$('.m-only').forEach(function (el, i) { anim(el, [{ opacity: 0, transform: 'translateY(30px)' }, { opacity: 1, transform: 'none' }], { duration: 900, delay: 300 + i * 220 }); });
     anim($('.hint'), [{ opacity: 0 }, { opacity: .85 }], { duration: 600, delay: 1800 });
-    setTimeout(function () { ensureGL(); if (G) { G.apply(heroLap()); G.render(); } }, 900);
+    setTimeout(function () { ensureGL(); if (G) G.ready.then(function (ok) { if (!ok || busy || mode !== 'hero') return; lightUp(0); G.apply(caseLap()); G.render(); G.apply(heroLap()); G.render(); }); }, 900);   // aquece o 3D antes do primeiro clique
   }
   var ready = Promise.all([
     D.fonts && D.fonts.ready ? D.fonts.ready : Promise.resolve(),
