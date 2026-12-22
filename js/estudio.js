@@ -38,13 +38,16 @@
     { title: 'ACHEBOOK', rows: ['FEITO PARA O MEU AVÔ', 'BIBLIOTECA + IA', '2026'], key: '// achebook', kind: 'video',
       text: '— os livros de papel e os digitais do meu avô numa busca só: diz na hora se ele tem o livro, e a IA ajuda quando o título some da memória. Na tela, o trailer.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/acheBook']] },
+    { title: 'DRÁGEA', rows: ['PROJETO DA ESCOLA, REFEITO', 'SISTEMA DE FARMÁCIA', '2026'], key: '// drágea', kind: 'video',
+      text: '— remédios, pacientes, vendas e estoque de uma farmácia no mesmo lugar, com uma abertura em 3D que se conta no scroll. Na tela, o filme.',
+      links: [['github ↗', 'https://github.com/natanaelmgs04/Farmacia/tree/claude/vigilant-bohr-169l3a']] },
     { title: 'GEO MOSAICO', rows: ['FUTURE FEST · FIAP', 'GUIA DE VIAGEM + IA', '2025'], key: '// geo mosaico', kind: 'slides',
       text: '— um guia de viagens com IA: você pergunta sobre um país e recebe um roteiro com datas, orçamento e interesses.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/GeoMosaico']] },
     { title: 'ATLANTICOSEG', rows: ['CLIENTE REAL · NO AR', 'SITE DE SEGUROS', '2025'], key: '// atlanticoseg', kind: 'video',
       text: '— o site de uma corretora com mais de 25 anos, contado como um filme. Na tela: “Lá fora, tempestade.”',
       links: [['abrir o site ↗', 'https://atlanticoseg.com.br/'], ['github ↗', 'https://github.com/natanaelmgs04/AtlanticoSeg']] },
-    { title: 'LABORATÓRIO', rows: ['16 REPOSITÓRIOS', 'ONDE APRENDI FAZENDO', '2025–2026'], key: '// laboratório', kind: 'lab',
+    { title: 'LABORATÓRIO', rows: ['15 REPOSITÓRIOS', 'ONDE APRENDI FAZENDO', '2025–2026'], key: '// laboratório', kind: 'lab',
       text: '— todos os outros repositórios do meu GitHub: atividades da escola, apps em Ionic, games em Godot e os primeiros servidores. Clique num deles para abrir.',
       links: [['github ↗', 'https://github.com/natanaelmgs04']] }
   ];
@@ -390,7 +393,7 @@
 
   /* ================= laboratório: confere o GitHub e acrescenta repositórios novos ================= */
   // ficam de fora: os projetos com caso próprio, o perfil, o repositório vazio, o fork de outra pessoa e o OPBRSP (dados bancários)
-  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg',
+  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg', 'farmacia',
     'natanaelmgs04', 'meu-perfil', 'larissakich', 'opbrsp'];
   var labDone = false;
   function syncLab() {
@@ -528,7 +531,18 @@
         ['Feito para instalar em casa', 'Um zip, dois cliques, e roda no computador dele sem internet.']],
       facts: [],
       shots: [['img/ache-estante.webp', 'A estante'], ['img/ache-autor.webp', 'Busca por autor'], ['img/ache-ficha.webp', 'Ficha do livro'], ['img/ache-fontes.webp', 'Planilha e pasta']] },
-    { mark: 'geo', eyebrow: '04 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
+    { mark: 'cura', eyebrow: '04 · FIAP School, refeito · 2026', name: ['drá', 'gea'],
+      lede: 'A farmácia inteira numa cápsula só: remédios, pacientes, vendas e estoque no mesmo lugar.',
+      body: 'Começou como uma atividade da escola, com cadastro e consulta. Voltei nela e refiz tudo: a marca, o site, o sistema e um filme com narração.',
+      quote: { q: 'O que vence primeiro sai primeiro.', by: 'A regra do estoque: cada venda baixa sozinha do lote que está mais perto de vencer.' },
+      featH: 'O que tem dentro',
+      feats: [['Uma cápsula em 3D', 'Ela abre, espalha os grânulos e vira a caixa, a ficha e o frasco conforme a página rola.'],
+        ['Estoque com validade', 'Lotes com data e quantidade, e avisos do que venceu, do que vence em 30 dias e do que está acabando.'],
+        ['Busca no balcão', 'Nome, código, lote, documento ou data, tudo no mesmo campo.'],
+        ['O filme', '43 segundos com narração em português e legendas, do primeiro cadastro à busca.']],
+      facts: [['3D e scroll', 'Three.js, GSAP e Lenis'], ['Front-end', 'HTML, CSS e JS puros'], ['Back-end', 'Node e Express 5'], ['Dados', 'MongoDB']],
+      shots: [['img/drg-abertura.webp', 'A abertura em 3D'], ['img/drg-remedios.webp', 'Medicamentos'], ['img/drg-estoque.webp', 'Estoque com validade'], ['img/drg-venda.webp', 'O cupom da venda']] },
+    { mark: 'geo', eyebrow: '05 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
       lede: 'Um guia de viagens com IA para descobrir o mundo com mais consciência.',
       body: 'Uma empresa B-Corp de geografia e turismo. Você pergunta sobre um país e recebe um guia; se for assinante, a IA monta um roteiro com datas, orçamento e interesses.',
       featH: 'O que tem dentro',
@@ -538,7 +552,7 @@
         ['Ranking de cidades', 'Notas dos usuários salvas no MongoDB, e planos de R$ 5 a R$ 20.']],
       facts: [['Meu papel', 'Co-fundador & Estrategista'], ['Equipe', 'Julya Vitória e Gabriel Milanez'], ['Back-end', 'Node, Express 5, MongoDB'], ['IA', 'Google Gemini 2.5 Pro']],
       shots: [['img/geo-hero.webp', 'Início'], ['img/geo-personalizar.webp', 'Roteiro personalizado'], ['img/geo-tours.webp', 'Destinos e tours']] },
-    { mark: 'seg', eyebrow: '05 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
+    { mark: 'seg', eyebrow: '06 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
       lede: 'O site de uma corretora de seguros com mais de 25 anos de mercado, contado como um filme.',
       body: 'Conforme o visitante rola a página, um carro atravessa a cena e cada cobertura do seguro auto aparece no momento certo.',
       quote: { q: 'Proteção do tamanho do Atlântico.', by: 'O slogan da corretora, que guia o site inteiro.' },
