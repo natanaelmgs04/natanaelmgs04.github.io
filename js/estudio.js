@@ -118,7 +118,7 @@
   }
   function caseLap() { var r = caseRect(); return { px: r.cx, py: r.cy, pw: r.w, rot: [0, 0, 0], lid: 0, wake: 1 }; }
   // a imagem que já aparece acesa na tela 3D antes de o projeto carregar por cima
-  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
+  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/poster-drg.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
   function lightUp(i) { if (G) G.screen(SHOTS[i], SHOTS[i] ? '#000' : '#0e0f12'); }
   function fly(a, b, dur, arc, onT) {
     return new Promise(function (res) {
