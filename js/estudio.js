@@ -41,6 +41,9 @@
     { title: 'DRÁGEA', rows: ['PROJETO DA ESCOLA, REFEITO', 'SISTEMA DE FARMÁCIA', '2026'], key: '// drágea', kind: 'video',
       text: '— remédios, pacientes, vendas e estoque de uma farmácia no mesmo lugar, com uma abertura em 3D que se conta no scroll. Na tela, o filme.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/Farmacia/tree/claude/vigilant-bohr-169l3a']] },
+    { title: 'APRUMO', rows: ['ARMÁRIO DIGITAL', 'APP EM 3D', '2026'], key: '// aprumo', kind: 'video',
+      text: '— meu armário de roupas formais em 3D: escolho as peças no closet, o manequim se veste e eu vejo o look pronto antes de vestir. Na tela, o filme.',
+      links: [['abrir o app ↗', 'https://natanaelmgs04.github.io/aprumo/'], ['github ↗', 'https://github.com/natanaelmgs04/aprumo']] },
     { title: 'GEO MOSAICO', rows: ['FUTURE FEST · FIAP', 'GUIA DE VIAGEM + IA', '2025'], key: '// geo mosaico', kind: 'slides',
       text: '— um guia de viagens com IA: você pergunta sobre um país e recebe um roteiro com datas, orçamento e interesses.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/GeoMosaico']] },
@@ -118,7 +121,7 @@
   }
   function caseLap() { var r = caseRect(); return { px: r.cx, py: r.cy, pw: r.w, rot: [0, 0, 0], lid: 0, wake: 1 }; }
   // a imagem que já aparece acesa na tela 3D antes de o projeto carregar por cima
-  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/poster-drg.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
+  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/poster-drg.webp', 'img/poster-apr.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
   function lightUp(i) { if (G) G.screen(SHOTS[i], SHOTS[i] ? '#000' : '#0e0f12'); }
   function fly(a, b, dur, arc, onT) {
     return new Promise(function (res) {
@@ -314,7 +317,7 @@
 
   /* ================= laboratório: confere o GitHub e acrescenta repositórios novos ================= */
   // ficam de fora: os projetos com caso próprio, o perfil, o repositório vazio, o fork de outra pessoa e o OPBRSP (dados bancários)
-  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg', 'farmacia',
+  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg', 'farmacia', 'aprumo',
     'natanaelmgs04', 'meu-perfil', 'larissakich', 'opbrsp'];
   var labDone = false;
   function syncLab() {
@@ -465,7 +468,18 @@
         ['O filme', '43 segundos com narração em português e legendas, do primeiro cadastro à busca.']],
       facts: [['3D e scroll', 'Three.js, GSAP e Lenis'], ['Front-end', 'HTML, CSS e JS puros'], ['Back-end', 'Node e Express 5'], ['Dados', 'MongoDB']],
       shots: [['img/drg-abertura.webp', 'A abertura em 3D'], ['img/drg-remedios.webp', 'Medicamentos'], ['img/drg-estoque.webp', 'Estoque com validade'], ['img/drg-venda.webp', 'O cupom da venda']] },
-    { mark: 'geo', eyebrow: '05 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
+    { mark: 'terno', eyebrow: '05 · Armário digital · 2026', name: ['Apru', 'mo'],
+      lede: 'O look pronto antes de vestir: meu armário de roupas formais, inteiro em 3D.',
+      body: 'Nasceu do Atelier Privé, uma ideia minha para montar looks. No Aprumo, as peças ficam penduradas num closet e vestem um manequim de loja.',
+      quote: { q: 'Marrom com tom claro é clássico para eventos de dia.', by: 'O app avalia cada combinação e explica o motivo.' },
+      featH: 'O que tem dentro',
+      feats: [['Um closet que abre no scroll', 'As portas se abrem conforme a página rola, e tocar numa peça tira o cabide da arara.'],
+        ['Manequim que se veste', 'Paletó, colete, camisa e calça são peças separadas. Dá para chegar perto da gola, do punho, do tecido e do sapato.'],
+        ['Look para a ocasião', 'Escrevo “casamento de dia” e recebo um look das minhas próprias peças, com o porquê.'],
+        ['Vidro líquido', 'Os painéis refratam a cena 3D que passa atrás deles, desenhados em WebGL.']],
+      facts: [['3D', 'Three.js e Blender'], ['Móvel e acessórios', '3D Builds, do Claude'], ['Back-end', 'Node, Express 5, SQLite'], ['Peças', '5 ternos e costumes, 9 camisas']],
+      shots: [['img/apr-abertura.webp', 'A abertura'], ['img/apr-closet.webp', 'O closet'], ['img/apr-look.webp', 'O look e a avaliação'], ['img/apr-gola.webp', 'A gola de perto']] },
+    { mark: 'geo', eyebrow: '06 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
       lede: 'Um guia de viagens com IA para descobrir o mundo com mais consciência.',
       body: 'Uma empresa B-Corp de geografia e turismo. Você pergunta sobre um país e recebe um guia; se for assinante, a IA monta um roteiro com datas, orçamento e interesses.',
       featH: 'O que tem dentro',
@@ -475,7 +489,7 @@
         ['Ranking de cidades', 'Notas dos usuários salvas no MongoDB, e planos de R$ 5 a R$ 20.']],
       facts: [['Meu papel', 'Co-fundador & Estrategista'], ['Equipe', 'Julya Vitória e Gabriel Milanez'], ['Back-end', 'Node, Express 5, MongoDB'], ['IA', 'Google Gemini 2.5 Pro']],
       shots: [['img/geo-hero.webp', 'Início'], ['img/geo-personalizar.webp', 'Roteiro personalizado'], ['img/geo-tours.webp', 'Destinos e tours']] },
-    { mark: 'seg', eyebrow: '06 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
+    { mark: 'seg', eyebrow: '07 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
       lede: 'O site de uma corretora de seguros com mais de 25 anos de mercado, contado como um filme.',
       body: 'Conforme o visitante rola a página, um carro atravessa a cena e cada cobertura do seguro auto aparece no momento certo.',
       quote: { q: 'Proteção do tamanho do Atlântico.', by: 'O slogan da corretora, que guia o site inteiro.' },
