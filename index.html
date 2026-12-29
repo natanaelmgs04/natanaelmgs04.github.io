@@ -16,6 +16,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="img/hero/plate.webp">
+<link rel="prefetch" href="filmes/match-ia/assets/css/style.css" as="style">
+<link rel="prefetch" href="filmes/match-ia/assets/css/explainer.css" as="style">
+<link rel="prefetch" href="filmes/match-ia/assets/js/explainer-video.js" as="script">
 <script>document.documentElement.classList.add("js")</script>
 <style>
 @property --mt { syntax: '<length>'; inherits: true; initial-value: 0px; }
@@ -116,7 +119,12 @@ img { display: block; }
 .slot { position: absolute; inset: 0; opacity: 0; visibility: hidden; background: #000; }
 .slot.on { visibility: visible; }
 .slot video, .slot iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
-.slot iframe { background: #f6f3ee; }
+/* a imagem do site fica na tela até o filme estar montado */
+.slot[data-slot="0"] { background: #000 url(img/match-home.webp) center / cover; }
+.slot iframe { background: none; opacity: 0; pointer-events: none; transition: opacity .5s var(--io); }
+.slot iframe.pronto { opacity: 1; pointer-events: auto; }
+.slot .espera { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); padding: .5em 1.1em; border-radius: 99px; background: var(--navy); color: #fff; font-size: 13px; font-weight: 600; white-space: nowrap; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.slot .espera.on { opacity: 1; }
 .slides { position: absolute; inset: 0; }
 .slides img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s var(--io); }
 .slides img.on { opacity: 1; animation: kb 7s linear both; }
@@ -605,7 +613,7 @@ window.__intro = (function () {
   <canvas id="gl" aria-hidden="true"></canvas>
 
   <div class="screen" id="screen" role="region" aria-label="Tela do projeto">
-    <div class="slot" data-slot="0"><iframe title="Filme do site do match.IA" data-src="filmes/match-ia/" loading="lazy" allow="autoplay; fullscreen"></iframe></div>
+    <div class="slot" data-slot="0"><iframe title="Filme do site do match.IA" data-src="filmes/match-ia/" loading="lazy" allow="autoplay; fullscreen"></iframe><span class="espera" role="status">carregando o filme…</span></div>
     <div class="slot" data-slot="1"><video muted loop playsinline preload="none" poster="img/poster-cz.webp" src="video/chosenzen-trailer.mp4"></video></div>
     <div class="slot" data-slot="2"><video muted loop playsinline preload="none" poster="img/poster-ab.webp" src="video/achebook-trailer.mp4"></video></div>
     <div class="slot" data-slot="3"><video muted loop playsinline preload="none" poster="img/poster-drg.webp" src="video/dragea-filme.mp4"></video></div>
