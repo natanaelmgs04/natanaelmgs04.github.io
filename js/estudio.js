@@ -682,9 +682,10 @@
   }
   var ready = Promise.all([
     D.fonts && D.fonts.ready ? D.fonts.ready : Promise.resolve(),
+    window.__intro || Promise.resolve(),
     new Promise(function (r) { if (plate.complete) r(); else { plate.addEventListener('load', r); plate.addEventListener('error', r); } })
   ]);
-  Promise.race([ready, new Promise(function (r) { setTimeout(r, 2500); })]).then(function () { requestAnimationFrame(entrance); });
+  Promise.race([ready, new Promise(function (r) { setTimeout(r, 3500); })]).then(function () { requestAnimationFrame(entrance); });
   setTimeout(entrance, 4000);
 
   // atalho para testes: #projetos abre direto nos projetos

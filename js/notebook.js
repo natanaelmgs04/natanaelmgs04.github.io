@@ -107,6 +107,14 @@
       decal(3.1, .5, tex(c), DECK + .0022, -.8);
     })();
 
+    // a marca nas costas da tampa, no mesmo lugar em que ela aparece na foto
+    (function () {
+      var c = cv(352, 508), x = c.getContext('2d'); x.fillStyle = '#17357E';
+      x.fill(new Path2D('M0 104L341 414H248L104 222V414L0 508Z')); x.fill(new Path2D('M11 94H104L248 286V94L352 0V404Z'));
+      var m = mesh(new T.PlaneGeometry(0.4573, 0.66), new T.MeshStandardMaterial({ map: tex(c, true), transparent: true, metalness: .35, roughness: .45, depthWrite: false }), lid);
+      m.rotation.y = Math.PI; m.position.set(0, 1.2440, -0.05350);
+    })();
+
     // câmera, imagem do projeto acesa na tela e o vidro por cima
     var lens = mesh(new T.CircleGeometry(.0125, 24), new T.MeshPhysicalMaterial({ color: 0x060c16, roughness: .2, envMapIntensity: .4 }), lid);
     lens.position.set(0, 2.222 - HY, .0004);

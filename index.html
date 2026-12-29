@@ -9,6 +9,9 @@
 <meta property="og:title" content="Natanael Martins — Portfólio">
 <meta property="og:description" content="Front-end, back-end e IA, direto de São Paulo.">
 <meta property="og:image" content="https://natanaelmgs04.github.io/img/hero/og.jpg">
+<link rel="icon" href="img/marca/favicon.ico" sizes="32x32">
+<link rel="icon" href="img/marca/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/marca/icone-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@100..900&family=Caveat+Brush&family=Anton&display=swap" rel="stylesheet">
@@ -248,7 +251,7 @@ img { display: block; }
   .stage { background: var(--rust-800); }
   .tags { top: 12px; gap: 8px; }
   .tags.l { left: 12px; } .tags.r { right: 12px; }
-  .tags.l .tag:nth-child(2) { position: fixed; right: 12px; top: 12px; }
+  .tags.l .tag:nth-child(3) { position: fixed; right: 12px; top: 12px; }
   .tags.r { top: calc(12px + var(--n) * 44); left: 12px; right: auto; }
   .tag { font-size: 13px; height: 30px; padding: 0 12px; }
   .m-only { display: block; }
@@ -477,9 +480,81 @@ img { display: block; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ---------- marca ---------- */
+:root { --navy: #17357E; --sand: #C2A070; --night: #0A1428; --bone: #F4F2EC; }
+.mkt { display: grid; place-items: center; width: calc(var(--n) * 37); height: calc(var(--n) * 37); margin-right: calc(var(--n) * -14); background: var(--night); box-shadow: 0 calc(var(--n) * 3) 0 rgba(0,0,0,.18), 0 calc(var(--n) * 6) calc(var(--n) * 14) rgba(0,0,0,.18); }
+.mkt .mk { display: block; height: 76%; width: auto; }
+@media (max-width: 820px) { .mkt { width: 30px; height: 30px; margin: 0; } }
+@media (min-width: 821px) { .logo { display: flex; } }
+.logo { align-items: center; gap: calc(var(--n) * 12); }
+.logo .mk { height: calc(var(--n) * 30); width: auto; margin: calc(var(--n) * -6) 0; }
+.lidmark { left: 0; top: 0; width: 1440px; height: 966px; z-index: 5; pointer-events: none; }
+.tag[aria-current="true"] { background: var(--navy); color: #fff; }
+.desc .links .more { background: var(--navy); color: #fff; }
+.desc .links .more:hover { background: #fff; color: var(--navy); }
+.nav-case.next .c { color: var(--navy); }
+.nav-case.next:hover .c { background: var(--navy); color: #fff; }
+.panel:not(.dark) .eyebrow { color: var(--navy); }
+/* abertura: as duas metades do N entram, ganham as pontas e abrem a tela pelo próprio corte */
+.intro { display: none; position: fixed; inset: 0; z-index: 200; cursor: pointer; }
+.intro-on .intro { display: block; }
+.intro i { position: absolute; inset: 0; background: var(--night); will-change: transform; }
+.intro svg { position: absolute; left: 50%; top: 50%; height: min(34vh, 60vw); width: auto; transform: translate(-50%, -50%); overflow: visible; }
 </style>
 </head>
 <body>
+<div class="intro" id="intro" aria-hidden="true"><i><svg viewBox="0 0 352 508"><path fill="#F4F2EC"/></svg></i><i><svg viewBox="0 0 352 508"><path fill="#C2A070"/></svg></i></div>
+<script>
+/* Logo animada: desenha(svg, t) monta o quadro do instante t (segundos). Usada no vídeo e na abertura do site. */
+(function () {
+  var c = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var out = function (x) { x = c(x); return 1 - Math.pow(1 - x, 4); };
+  var back = function (x) { x = c(x); var s = 1.4; return 1 + (s + 1) * Math.pow(x - 1, 3) + s * Math.pow(x - 1, 2); };
+  // as duas lâminas do N; k = 0 com as pontas retas, k = 1 com as pontas afiadas
+  window.nmLaminas = function (k) {
+    return ['M0 104L341 414H248L104 222V414L0 ' + (414 + 94 * k) + 'Z', 'M11 94H104L248 286V94L352 ' + (94 - 94 * k) + 'V404Z'];
+  };
+  window.nmQuadro = function (el, t) {   // el: {a, b} são os <path> de baixo e de cima
+    var e = out((t - .1) / .75), d = 1 - e, k = back((t - .72) / .5), p = nmLaminas(k);
+    el.a.setAttribute('d', p[0]); el.b.setAttribute('d', p[1]);
+    el.a.setAttribute('transform', 'translate(' + (-341 * d) + ' ' + (-310 * d) + ')');   // deslizam pelo corte do N
+    el.b.setAttribute('transform', 'translate(' + (341 * d) + ' ' + (310 * d) + ')');
+    var o = c((t - .1) / .25); el.a.setAttribute('opacity', o); el.b.setAttribute('opacity', o);
+  };
+  window.nmSuave = out;
+})();
+/* abertura com a logo: uma vez por visita; clique ou tecla pula */
+window.__intro = (function () {
+  var box = document.getElementById('intro'), root = document.documentElement, visto = false;
+  try { visto = sessionStorage.nmIntro; sessionStorage.nmIntro = 1; } catch (e) {}
+  if (visto || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches) return Promise.resolve();
+  root.classList.add('intro-on');
+  var lado = box.querySelectorAll('i'), p = box.querySelectorAll('path'), el = { a: p[0], b: p[1] };
+  function corte() {   // a linha do corte passa pelo centro, na inclinação do N
+    var W = innerWidth, H = innerHeight, m = 310 / 341, y0 = H / 2 - W / 2 * m, y1 = H / 2 + W / 2 * m, f = W + H;
+    lado[0].style.clipPath = 'polygon(0 ' + (y0 - 1) + 'px,' + W + 'px ' + (y1 - 1) + 'px,' + W + 'px ' + (y1 + f) + 'px,0 ' + (y1 + f) + 'px)';
+    lado[1].style.clipPath = 'polygon(0 ' + (y0 + 1) + 'px,' + W + 'px ' + (y1 + 1) + 'px,' + W + 'px ' + (y0 - f) + 'px,0 ' + (y0 - f) + 'px)';
+  }
+  corte(); addEventListener('resize', corte);
+  return new Promise(function (abre) {
+    var t0 = 0, indo = false, fundo = new Image(), pronto = false;
+    fundo.onload = fundo.onerror = function () { pronto = true; }; fundo.src = 'img/hero/plate' + (innerWidth <= 820 ? '-sm' : '') + '.webp';
+    function sai() {
+      if (indo) return; indo = true; nmQuadro(el, 9); abre();
+      var d = (innerWidth * 310 + innerHeight * 341) / 461 / 2 + 60, o = { duration: 850, easing: 'cubic-bezier(.7,0,.25,1)', fill: 'forwards' };
+      lado[0].animate([{ transform: 'none' }, { transform: 'translate(' + -d * .672 + 'px,' + d * .74 + 'px)' }], o);
+      lado[1].animate([{ transform: 'none' }, { transform: 'translate(' + d * .672 + 'px,' + -d * .74 + 'px)' }], o);
+      setTimeout(function () { root.classList.remove('intro-on'); removeEventListener('resize', corte); box.remove(); }, 900);
+    }
+    box.addEventListener('pointerdown', sai); addEventListener('keydown', sai, { once: true });
+    requestAnimationFrame(function f(n) {
+      if (indo) return; t0 = t0 || n; var t = (n - t0) / 1000; nmQuadro(el, t);
+      if ((t > 1.45 && pronto) || t > 3) sai(); else requestAnimationFrame(f);
+    });
+    setTimeout(sai, 3400);
+  });
+})();
+</script>
 
 <main class="stage" id="stage">
   <div class="frame" id="frame" aria-hidden="true">
@@ -491,10 +566,11 @@ img { display: block; }
       <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">NATANAEL</text>
     </svg>
     <img class="cut" id="cut" src="img/hero/cut.webp" srcset="img/hero/cut-sm.webp 1280w, img/hero/cut.webp 2048w" sizes="(max-width: 820px) 160vw, 110vw" alt="" decoding="async">
+    <svg class="lidmark" viewBox="0 0 1440 966"><g transform="matrix(0.08281 -0.00814 -0.01842 0.12129 1024.99079 453.59541)" fill="#15306F" opacity=".92"><path d="M0 104L341 414H248L104 222V414L0 508Z"/><path d="M11 94H104L248 286V94L352 0V404Z"/></g></svg>
     <div class="badge pre" id="badge">
       <svg viewBox="0 0 582 1030" aria-hidden="true">
         <defs>
-          <linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#e9e4dc"/><stop offset=".5" stop-color="#ffffff"/><stop offset="1" stop-color="#d9d2c8"/></linearGradient>
+          <linearGradient id="strap" x1="0" x2="1"><stop offset="0" stop-color="#122a66"/><stop offset=".5" stop-color="#1d419a"/><stop offset="1" stop-color="#10255a"/></linearGradient>
           <linearGradient id="metal" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#f4f5f6"/><stop offset=".45" stop-color="#9aa0a6"/><stop offset=".7" stop-color="#e7e9eb"/><stop offset="1" stop-color="#7d838a"/></linearGradient>
           <linearGradient id="sleeve" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".55"/><stop offset=".35" stop-color="#ffffff" stop-opacity=".12"/><stop offset=".6" stop-color="#ffffff" stop-opacity=".04"/><stop offset="1" stop-color="#ffffff" stop-opacity=".3"/></linearGradient>
           <filter id="sh" x="-30%" y="-10%" width="160%" height="130%"><feDropShadow dx="0" dy="14" stdDeviation="14" flood-color="#000" flood-opacity=".35"/></filter>
@@ -502,7 +578,7 @@ img { display: block; }
         <g filter="url(#sh)">
           <path d="M262 -400 L262 405 L314 405 L314 -400 Z" fill="url(#strap)"/>
           <path d="M262 380 L262 405 L314 405 L314 380 Z" fill="#000" opacity=".08"/>
-          <text x="288" y="120" transform="rotate(90 288 120)" font-family="Inter Tight, sans-serif" font-weight="800" font-size="22" letter-spacing="6" fill="#a5441a" text-anchor="middle">NATANAEL · DEV · NATANAEL · DEV</text>
+          <g transform="translate(276 -370) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 -298) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 -226) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 -154) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 -82) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 -10) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 62) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 134) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 206) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g><g transform="translate(276 278) scale(.0682)"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></g>
           <rect x="266" y="398" width="44" height="34" rx="6" fill="url(#metal)"/>
           <circle cx="288" cy="446" r="15" fill="none" stroke="url(#metal)" stroke-width="7"/>
           <path d="M280 458 L276 498 Q288 508 300 498 L296 458 Z" fill="url(#metal)"/>
@@ -573,6 +649,7 @@ img { display: block; }
 
 <div class="ui" id="ui">
   <nav class="tags l pre" aria-label="Principal">
+    <span class="mkt"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></svg></span>
     <button class="tag" type="button" data-go="hero">meu estúdio</button>
     <button class="tag" type="button" data-go="case">portfólio</button>
   </nav>
@@ -580,7 +657,7 @@ img { display: block; }
     <a class="tag" href="#sobre" data-panel="sobre">sobre mim</a>
     <a class="tag" href="#contato" data-panel="contato">vamos conversar</a>
   </nav>
-  <button class="logo" type="button" data-go="hero">NATANAEL MARTINS GOMES SANTOS</button>
+  <button class="logo" type="button" data-go="hero"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#F4F2EC" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#C2A070" d="M11 94H104L248 286V94L352 0V404Z"/></svg>NATANAEL MARTINS GOMES SANTOS</button>
 
   <div class="m-only m-wm pre" aria-hidden="true">
     <svg viewBox="0 0 1440 240"><defs><linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff3ea" stop-opacity=".92"/><stop offset="1" stop-color="#ffd9bf" stop-opacity=".3"/></linearGradient></defs>
