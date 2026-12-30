@@ -46,7 +46,7 @@
       links: [['abrir o app ↗', 'https://natanaelmgs04.github.io/aprumo/'], ['github ↗', 'https://github.com/natanaelmgs04/aprumo']] },
     { title: 'ÓRBITA', rows: ['PROJETO DA ESCOLA, REFEITO', 'VITRINE EM 3D', '2026'], key: '// órbita', kind: 'video',
       text: '— minha coleção de aparelhos em 3D: o notebook abre a tampa, o estojo solta os fones e a TV liga conforme a página rola. Na tela, o filme.',
-      links: [['github ↗', 'https://github.com/natanaelmgs04/Meus-Galaxy/tree/redesign-3d']] },
+      links: [['github ↗', 'https://github.com/natanaelmgs04/Meus-Galaxy']] },
     { title: 'GEO MOSAICO', rows: ['FUTURE FEST · FIAP', 'GUIA DE VIAGEM + IA', '2025'], key: '// geo mosaico', kind: 'slides',
       text: '— um guia de viagens com IA: você pergunta sobre um país e recebe um roteiro com datas, orçamento e interesses.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/GeoMosaico']] },
