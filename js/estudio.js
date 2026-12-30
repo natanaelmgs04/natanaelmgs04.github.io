@@ -44,6 +44,9 @@
     { title: 'APRUMO', rows: ['ARMÁRIO DIGITAL', 'APP EM 3D', '2026'], key: '// aprumo', kind: 'video',
       text: '— meu armário de roupas formais em 3D: escolho as peças no closet, o manequim se veste e eu vejo o look pronto antes de vestir. Na tela, o filme.',
       links: [['abrir o app ↗', 'https://natanaelmgs04.github.io/aprumo/'], ['github ↗', 'https://github.com/natanaelmgs04/aprumo']] },
+    { title: 'ÓRBITA', rows: ['PROJETO DA ESCOLA, REFEITO', 'VITRINE EM 3D', '2026'], key: '// órbita', kind: 'video',
+      text: '— minha coleção de aparelhos em 3D: o notebook abre a tampa, o estojo solta os fones e a TV liga conforme a página rola. Na tela, o filme.',
+      links: [['github ↗', 'https://github.com/natanaelmgs04/Meus-Galaxy/tree/redesign-3d']] },
     { title: 'GEO MOSAICO', rows: ['FUTURE FEST · FIAP', 'GUIA DE VIAGEM + IA', '2025'], key: '// geo mosaico', kind: 'slides',
       text: '— um guia de viagens com IA: você pergunta sobre um país e recebe um roteiro com datas, orçamento e interesses.',
       links: [['github ↗', 'https://github.com/natanaelmgs04/GeoMosaico']] },
@@ -121,7 +124,7 @@
   }
   function caseLap() { var r = caseRect(); return { px: r.cx, py: r.cy, pw: r.w, rot: [0, 0, 0], lid: 0, wake: 1 }; }
   // a imagem que já aparece acesa na tela 3D antes de o projeto carregar por cima
-  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/poster-drg.webp', 'img/poster-apr.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
+  var SHOTS = ['img/match-home.webp', 'img/poster-cz.webp', 'img/poster-ab.webp', 'img/poster-drg.webp', 'img/poster-apr.webp', 'img/poster-orb.webp', 'img/geo-hero.webp', 'img/poster-atl.webp', null];
   function lightUp(i) { if (G) G.screen(SHOTS[i], SHOTS[i] ? '#000' : '#0e0f12'); }
   function fly(a, b, dur, arc, onT) {
     return new Promise(function (res) {
@@ -331,7 +334,7 @@
 
   /* ================= laboratório: confere o GitHub e acrescenta repositórios novos ================= */
   // ficam de fora: os projetos com caso próprio, o perfil, o repositório vazio, o fork de outra pessoa e o OPBRSP (dados bancários)
-  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg', 'farmacia', 'aprumo',
+  var LAB_SKIP = ['achebook', 'natanaelmgs04.github.io', 'tcc---matchai', 'chozen-zen', 'geomosaico', 'atlanticoseg', 'farmacia', 'aprumo', 'meus-galaxy',
     'natanaelmgs04', 'meu-perfil', 'larissakich', 'opbrsp'];
   var labDone = false;
   function syncLab() {
@@ -493,7 +496,18 @@
         ['Vidro líquido', 'Os painéis refratam a cena 3D que passa atrás deles, desenhados em WebGL.']],
       facts: [['3D', 'Three.js e Blender'], ['Móvel e acessórios', '3D Builds, do Claude'], ['Back-end', 'Node, Express 5, SQLite'], ['Peças', '5 ternos e costumes, 9 camisas']],
       shots: [['img/apr-abertura.webp', 'A abertura'], ['img/apr-closet.webp', 'O closet'], ['img/apr-look.webp', 'O look e a avaliação'], ['img/apr-gola.webp', 'A gola de perto']] },
-    { mark: 'geo', eyebrow: '06 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
+    { mark: 'órbita', eyebrow: '06 · FIAP School, refeito · 2026', name: ['Órbi', 'ta'],
+      lede: 'Meus aparelhos fora da prateleira: cada produto da coleção vira um modelo 3D que se mexe.',
+      body: 'Começou como um cadastro de produtos para a aula de Linguagem de Programação. Voltei nele e refiz tudo: o nome, a marca, a vitrine, o painel e um filme.',
+      quote: { q: 'Role a página e entre em órbita.', by: 'A frase da abertura, com os sete aparelhos girando em volta do nome.' },
+      featH: 'O que tem dentro',
+      feats: [['O scroll dá vida ao produto', 'O notebook abre a tampa, o estojo solta os fones, a TV liga e o tambor da lava e seca gira.'],
+        ['3D feito em código', 'Celular, tablet, pulseira, fones, notebook, TV e lava e seca são desenhados em Three.js, sem arquivos prontos.'],
+        ['Visualizador', 'Cada produto tem a sua página: dá para girar, aproximar e trocar a cor.'],
+        ['Painel de verdade', 'Adicionar, editar, excluir e buscar, com prévia enquanto se digita. O nome do produto escolhe o modelo 3D.']],
+      facts: [['3D e scroll', 'Three.js, GSAP e Lenis'], ['Front-end', 'HTML, CSS e JS puros'], ['Back-end', 'Node e Express 5'], ['Dados', 'Arquivo JSON']],
+      shots: [['img/orb-abertura.webp', 'A abertura'], ['img/orb-vitrine.webp', 'A vitrine no scroll'], ['img/orb-visor.webp', 'O visualizador'], ['img/orb-painel.webp', 'O painel']] },
+    { mark: 'geo', eyebrow: '07 · Future Fest · FIAP School · 2025', name: ['Geo', 'Mosaico'],
       lede: 'Um guia de viagens com IA para descobrir o mundo com mais consciência.',
       body: 'Uma empresa B-Corp de geografia e turismo. Você pergunta sobre um país e recebe um guia; se for assinante, a IA monta um roteiro com datas, orçamento e interesses.',
       featH: 'O que tem dentro',
@@ -503,7 +517,7 @@
         ['Ranking de cidades', 'Notas dos usuários salvas no MongoDB, e planos de R$ 5 a R$ 20.']],
       facts: [['Meu papel', 'Co-fundador & Estrategista'], ['Equipe', 'Julya Vitória e Gabriel Milanez'], ['Back-end', 'Node, Express 5, MongoDB'], ['IA', 'Google Gemini 2.5 Pro']],
       shots: [['img/geo-hero.webp', 'Início'], ['img/geo-personalizar.webp', 'Roteiro personalizado'], ['img/geo-tours.webp', 'Destinos e tours']] },
-    { mark: 'seg', eyebrow: '07 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
+    { mark: 'seg', eyebrow: '08 · Cliente real · No ar', name: ['Atlantico', 'Seg'],
       lede: 'O site de uma corretora de seguros com mais de 25 anos de mercado, contado como um filme.',
       body: 'Conforme o visitante rola a página, um carro atravessa a cena e cada cobertura do seguro auto aparece no momento certo.',
       quote: { q: 'Proteção do tamanho do Atlântico.', by: 'O slogan da corretora, que guia o site inteiro.' },
