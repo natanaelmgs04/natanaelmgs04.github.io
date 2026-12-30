@@ -490,12 +490,12 @@ img { display: block; }
 }
 /* ---------- marca ---------- */
 :root { --navy: #17357E; --night: #0A1428; --bone: #FFFFFF; }
-.mkt { display: grid; place-items: center; width: calc(var(--n) * 37); height: calc(var(--n) * 37); margin-right: calc(var(--n) * -14); background: var(--night); box-shadow: 0 calc(var(--n) * 3) 0 rgba(0,0,0,.18), 0 calc(var(--n) * 6) calc(var(--n) * 14) rgba(0,0,0,.18); }
+.mkt { display: grid; place-items: center; width: calc(var(--n) * 37); height: calc(var(--n) * 37); margin-right: calc(var(--n) * -14); background: var(--bone); box-shadow: 0 calc(var(--n) * 3) 0 rgba(0,0,0,.18), 0 calc(var(--n) * 6) calc(var(--n) * 14) rgba(0,0,0,.18); }
 .mkt .mk { display: block; height: 76%; width: auto; }
 @media (max-width: 820px) { .mkt { width: 30px; height: 30px; margin: 0; } }
 @media (min-width: 821px) { .logo { display: flex; } }
 .logo { align-items: center; gap: calc(var(--n) * 12); }
-.logo .mk { height: calc(var(--n) * 30); width: auto; margin: calc(var(--n) * -6) 0; }
+.logo .mk { height: calc(var(--n) * 38); width: calc(var(--n) * 38); padding: calc(var(--n) * 5) 0; margin: calc(var(--n) * -10) 0; background: var(--bone); }
 .lidmark { left: 0; top: 0; width: 1440px; height: 966px; z-index: 5; pointer-events: none; }
 .tag[aria-current="true"] { background: var(--navy); color: #fff; }
 .desc .links .more { background: var(--navy); color: #fff; }
@@ -506,12 +506,12 @@ img { display: block; }
 /* abertura: as duas metades do N entram, ganham as pontas e abrem a tela pelo próprio corte */
 .intro { display: none; position: fixed; inset: 0; z-index: 200; cursor: pointer; }
 .intro-on .intro { display: block; }
-.intro i { position: absolute; inset: 0; background: var(--night); will-change: transform; }
+.intro i { position: absolute; inset: 0; background: var(--bone); will-change: transform; }
 .intro svg { position: absolute; left: 50%; top: 50%; height: min(34vh, 60vw); width: auto; transform: translate(-50%, -50%); overflow: visible; }
 </style>
 </head>
 <body>
-<div class="intro" id="intro" aria-hidden="true"><i><svg viewBox="0 0 352 508"><path fill="#FFFFFF"/></svg></i><i><svg viewBox="0 0 352 508"><path fill="#FFFFFF"/></svg></i></div>
+<div class="intro" id="intro" aria-hidden="true"><i><svg viewBox="0 0 352 508"><path fill="#17357E"/></svg></i><i><svg viewBox="0 0 352 508"><path fill="#0A1428"/></svg></i></div>
 <script>
 /* Logo animada: desenha(svg, t) monta o quadro do instante t (segundos). Usada no vídeo e na abertura do site. */
 (function () {
@@ -574,7 +574,7 @@ window.__intro = (function () {
       <text x="14" y="214" textLength="1412" lengthAdjust="spacingAndGlyphs" fill="url(#wmg)">NATANAEL</text>
     </svg>
     <img class="cut" id="cut" src="img/hero/cut.webp" srcset="img/hero/cut-sm.webp 1280w, img/hero/cut.webp 2048w" sizes="(max-width: 820px) 160vw, 110vw" alt="" decoding="async">
-    <svg class="lidmark" viewBox="0 0 1440 966"><g transform="matrix(0.08281 -0.00814 -0.01842 0.12129 1024.99079 453.59541)" fill="#15306F" opacity=".92"><path d="M0 104L341 414H248L104 222V414L0 508Z"/><path d="M11 94H104L248 286V94L352 0V404Z"/></g></svg>
+    <svg class="lidmark" viewBox="0 0 1440 966"><g transform="matrix(0.08281 -0.00814 -0.01842 0.12129 1024.99079 453.59541)" fill="#15306F" opacity=".92"><path d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#0A1428" d="M11 94H104L248 286V94L352 0V404Z"/></g></svg>
     <div class="badge pre" id="badge">
       <svg viewBox="0 0 582 1030" aria-hidden="true">
         <defs>
@@ -658,7 +658,7 @@ window.__intro = (function () {
 
 <div class="ui" id="ui">
   <nav class="tags l pre" aria-label="Principal">
-    <span class="mkt"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#FFFFFF" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#FFFFFF" d="M11 94H104L248 286V94L352 0V404Z"/></svg></span>
+    <span class="mkt"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#17357E" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#0A1428" d="M11 94H104L248 286V94L352 0V404Z"/></svg></span>
     <button class="tag" type="button" data-go="hero">meu estúdio</button>
     <button class="tag" type="button" data-go="case">portfólio</button>
   </nav>
@@ -666,7 +666,7 @@ window.__intro = (function () {
     <a class="tag" href="#sobre" data-panel="sobre">sobre mim</a>
     <a class="tag" href="#contato" data-panel="contato">vamos conversar</a>
   </nav>
-  <button class="logo" type="button" data-go="hero"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#FFFFFF" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#FFFFFF" d="M11 94H104L248 286V94L352 0V404Z"/></svg>NATANAEL MARTINS GOMES SANTOS</button>
+  <button class="logo" type="button" data-go="hero"><svg class="mk" viewBox="0 0 352 508" aria-hidden="true"><path fill="#17357E" d="M0 104L341 414H248L104 222V414L0 508Z"/><path fill="#0A1428" d="M11 94H104L248 286V94L352 0V404Z"/></svg>NATANAEL MARTINS GOMES SANTOS</button>
 
   <div class="m-only m-wm pre" aria-hidden="true">
     <svg viewBox="0 0 1440 240"><defs><linearGradient id="wmg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#fff3ea" stop-opacity=".92"/><stop offset="1" stop-color="#ffd9bf" stop-opacity=".3"/></linearGradient></defs>
